@@ -1,12 +1,23 @@
 <div align="center">
   <img src="assets/laravel-quality.png" alt="Laravel Quality" width="100%">
-  <p><strong>Eight AI skills for Laravel and PHP.</strong><br>
-  Review, refactor and modernize Laravel apps in their existing architecture.</p>
+  <p><strong>Eight Laravel and PHP skills for Codex and Cursor.</strong><br>
+  Review a diff, trace repeated queries and refactor without changing how the app behaves.</p>
   <p><a href="#install"><strong>Install</strong></a> &nbsp;·&nbsp;
   <a href="#skills"><strong>Skills</strong></a> &nbsp;·&nbsp;
   <a href="docs/guide.md#prompts"><strong>Prompts</strong></a> &nbsp;·&nbsp;
-  <a href="docs/guide.md"><strong>Engineering guide</strong></a></p>
+  <a href="docs/guide.md"><strong>Engineering guide</strong></a> &nbsp;·&nbsp;
+  <a href="LICENSE"><strong>MIT</strong></a></p>
 </div>
+
+## Start with a read-only review
+
+From your Laravel project, use the [skills CLI](https://github.com/vercel-labs/skills) to install just the review skill for Codex. [Other installation options](#install) include Cursor and a manual copy.
+
+```bash
+npx skills add ardavanshamroshan/laravel-quality --skill laravel-quality-review --agent codex
+```
+
+Open a fresh chat in your project. Try this on an order listing that shows the customer for each order.
 
 ## See it in action
 
@@ -24,51 +35,47 @@ The Blade view reads `$order->customer->name` inside a loop. With lazy loading, 
 +     ->get();
 ```
 
-**21 queries → 2** for 20 orders in an isolated Laravel 12.4.1 test with SQLite. The order IDs and customer names stayed identical. With one order, both versions ran two queries.
+**21 queries → 2** for 20 orders in the [runnable SQLite example](examples/orders/). With one order, both approaches run two queries. The demo checks every order ID and customer name in order. It measures database reads, not response time or agent accuracy.
 
 ## Install
 
-**Codex · macOS and Linux** · For a first install, clone the repository and copy the skills.
+Each skill is a directory of instructions and supporting files. Install only the ones you want. The [skills CLI](https://github.com/vercel-labs/skills) needs Node.js and Git. Run one of these alternatives from the project root and review the installer prompts.
+
+**Cursor · review only**
 
 ```bash
-git clone https://github.com/ardavanshamroshan/laravel-quality.git
-cd laravel-quality
-dest="$HOME/.codex/skills"
-mkdir -p "$dest"
-cp -Rn skills/laravel-quality-* "$dest/"
+npx skills add ardavanshamroshan/laravel-quality --skill laravel-quality-review --agent cursor
 ```
 
-Start a fresh chat in your Laravel project and try a read-only review.
+**Codex · all eight**
+
+```bash
+npx skills add ardavanshamroshan/laravel-quality --skill '*' --agent codex
+```
+
+Restart the agent if the skills do not appear. In Codex, type `$laravel-quality-review` to select the skill. Try a read-only task first.
 
 ```text
 $laravel-quality-review
-Review my diff. Cite files and lines.
-Which tests are missing?
+Review my diff. Cite the file and line for each regression.
+Which tests would demonstrate the problem? Leave the files unchanged.
 ```
 
 <details>
-<summary><strong>Cursor, project installs and upgrades</strong></summary>
+<summary><strong>Manual install and upgrades</strong></summary>
 
-Run these alternatives from the cloned repository. Choose one destination.
-
-**Cursor** · Install all eight skills for your account.
+For a [Codex project installation](https://developers.openai.com/codex/skills/), copy an entire skill directory into `.agents/skills/` in the project. This example uses macOS or Linux and skips an existing destination.
 
 ```bash
-mkdir -p "$HOME/.cursor/skills"
-cp -Rn skills/laravel-quality-* "$HOME/.cursor/skills/"
+git clone https://github.com/ardavanshamroshan/laravel-quality.git
+mkdir -p .agents/skills
+dest=.agents/skills/laravel-quality-review
+if [ ! -e "$dest" ]; then
+  cp -R laravel-quality/skills/laravel-quality-review "$dest"
+fi
 ```
 
-**One project** · Set the path to your Laravel application.
-
-```bash
-project="/path/to/your/laravel-app"
-mkdir -p "$project/.agents/skills"
-cp -Rn skills/laravel-quality-* "$project/.agents/skills/"
-```
-
-**One skill** · Replace the wildcard with a directory such as `skills/laravel-quality-review`. Copy the entire directory to include its references.
-
-**Upgrades** · The commands skip existing files. Compare your installed directories with the new copies and preserve local edits before replacing them. If you have v2, update the seven existing skills and add `laravel-quality-security`.
+For a personal installation, use `~/.agents/skills/` for Codex or `~/.cursor/skills/` for Cursor. To upgrade manually, compare installed directories with a fresh copy, save local edits and replace complete folders together with their references and license. Avoid installing the same skill in several locations.
 
 </details>
 
@@ -89,7 +96,7 @@ Each skill runs independently. Pair the `$laravel-quality-` prefix with a name b
 
 ## How the skills make decisions
 
-Every skill follows the [shared rules](AGENTS.laravel.md). For example, a controller that validates input should use a Form Request. A simple write can still go straight to Eloquent. A service, repository or new PHP attribute needs a reason.
+Every skill includes the [shared rules](AGENTS.laravel.md). One opinionated convention in this pack is to use Form Requests for controller validation. A review should identify this as a team convention, separately from any runtime defect. A simple write can still go straight to Eloquent. A service, repository or new PHP attribute needs a reason.
 
 ```text
 $laravel-quality-refactor
@@ -101,3 +108,10 @@ Run the relevant feature tests.
 To apply these checks across the project, merge the shared rules into your existing `AGENTS.md`. This step is optional.
 
 [More examples](docs/guide.md#prompts) · [Design decisions](docs/guide.md#decisions-that-require-evidence) · [Limitations](docs/guide.md#limitations)
+
+
+## Contributing
+
+Have a Laravel example where a skill recommends an unnecessary abstraction or misses a regression? [Open an issue](https://github.com/ardavanshamroshan/laravel-quality/issues) with a small synthetic example, the skill name and what you expected. Leave private project details out.
+
+Created by [Ardavan Shamroshan](https://github.com/ardavanshamroshan) · [MIT license](LICENSE)

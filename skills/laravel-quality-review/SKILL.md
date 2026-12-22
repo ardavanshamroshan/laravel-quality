@@ -1,6 +1,7 @@
 ---
 name: laravel-quality-review
 description: Review a Laravel diff, pull request or specific workflow for concrete regressions, correctness and required team standards. Read-only.
+license: MIT
 ---
 
 # Review a Laravel change

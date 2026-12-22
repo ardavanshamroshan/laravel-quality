@@ -1,6 +1,7 @@
 ---
 name: laravel-quality-modern
 description: Assess or apply compatible PHP and Laravel modernization, verified deprecations and framework upgrade requirements. Use for version-specific decisions, not routine feature work.
+license: MIT
 ---
 
 # Modernize Laravel and PHP by version

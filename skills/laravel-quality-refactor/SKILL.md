@@ -1,6 +1,7 @@
 ---
 name: laravel-quality-refactor
 description: Restructure an existing Laravel workflow while preserving behavior. Use for thin controllers, Form Requests, shared decisions, repeated queries and misplaced responsibilities.
+license: MIT
 ---
 
 # Refactor a Laravel workflow

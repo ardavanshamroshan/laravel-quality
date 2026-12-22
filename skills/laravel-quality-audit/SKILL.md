@@ -1,6 +1,7 @@
 ---
 name: laravel-quality-audit
 description: Assess systemic quality or technical debt across a Laravel application or module. Use for broad read-only coverage and priorities, not a single PR.
+license: MIT
 ---
 
 # Audit a Laravel application

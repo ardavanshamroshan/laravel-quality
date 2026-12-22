@@ -1,6 +1,7 @@
 ---
 name: laravel-quality-security
 description: Implement or verify a specified Laravel security requirement, such as access rules, private uploads, redaction or an approved dependency fix. Use for defensive work with a defined expected outcome.
+license: MIT
 ---
 
 # Implement a Laravel security requirement

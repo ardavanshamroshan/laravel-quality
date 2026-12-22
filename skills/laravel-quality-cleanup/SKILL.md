@@ -1,6 +1,7 @@
 ---
 name: laravel-quality-cleanup
 description: Simplify local Laravel PHP code, remove confirmed dead code and unused dependencies, and reduce nesting without changing architecture or behavior.
+license: MIT
 ---
 
 # Clean Laravel code locally

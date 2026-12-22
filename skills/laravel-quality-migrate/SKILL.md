@@ -1,6 +1,7 @@
 ---
 name: laravel-quality-migrate
 description: Plan or carry out a staged Laravel interface migration and verify functional parity, such as adding an API alongside an existing UI. Excludes routine database migrations.
+license: MIT
 ---
 
 # Migrate Laravel workflows incrementally

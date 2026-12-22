@@ -1,6 +1,7 @@
 ---
 name: laravel-quality-teach
 description: Provide Laravel developer coaching, practice exercises or a feedback summary based on observable code decisions. Use when the goal is learning or skills assessment.
+license: MIT
 ---
 
 # Coach a Laravel developer

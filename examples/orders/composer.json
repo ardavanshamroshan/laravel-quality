@@ -1,0 +1,14 @@
+{
+    "name": "ardavan/laravel-quality-orders-example",
+    "description": "Reproduce an Eloquent N+1 query in memory.",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "ext-pdo_sqlite": "*",
+        "illuminate/database": "^12.0 || ^13.0"
+    },
+    "config": {
+        "allow-plugins": false
+    },
+    "license": "MIT"
+}

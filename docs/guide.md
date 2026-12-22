@@ -2,6 +2,18 @@
 
 [← Laravel Quality](../README.md) · [Prompts](#prompts) · [References](#supporting-material)
 
+## Choose the scope
+
+| Request | Skill | Boundary |
+|---|---|---|
+| Remove a stale explanation | `cleanup` | Check that no tool or test consumes it first. |
+| Break up a dense pricing expression | `readable` | Preserve the exact arithmetic, timing and units. |
+| Share a discount rule between two callers | `refactor` | Prove both callers have the same policy before sharing. |
+| Change when a discount applies | Explicit feature or bug fix | Specify the new business outcome before editing. |
+| Prove the discount boundary | `test` | Choose planning, isolated execution or writing tests. |
+
+For a source-only trial, add **Report only. No edits, app boot or test execution.** The skills can propose verification steps without running them.
+
 ## Required quality checks
 
 These are team standards for the relevant code. They apply without asking for a separate performance, testing or architecture review. A read-only review flags issues. An edit task corrects confirmed problems within its scope. If a necessary change falls outside that scope, the skill identifies the remaining issue and gives the smallest follow-up.
@@ -14,6 +26,8 @@ These are team standards for the relevant code. They apply without asking for a 
 | No confirmed dead code or unused dependencies left in scope | Check dynamic references, container resolution, package discovery, tests, worker jobs and configuration. Keep uncertain references pending evidence. |
 | Security requirements survive every change | Check server-side permission, tenant and field scope, data visibility and applicable protections. Verify a denial with valid input. Preserve legitimate behavior and required audit records. |
 | External and background work has defined failure behavior | Bound time and batch size. Verify retries, transaction timing, effects and recovery without contacting live providers. |
+| Readable code and useful comments | Keep domain terms, implicit contracts, localized content, tooling directives and non-obvious reasons. Leave short, clear code alone. |
+| Reviewable large changes | Record existing work, group by intent, verify each batch and distinguish baseline issues from new ones. |
 | Preserved behavior and data | Prove success and failure outcomes, permissions, persistence, concurrency and side effects where relevant. Distinguish a test that was run from a recommended test. |
 
 ## Decisions that require evidence
@@ -30,6 +44,27 @@ These are team standards for the relevant code. They apply without asking for a 
 | The code already meets the checks | Say so. No artificial work or mandatory list of suggestions. |
 
 A common write flow is **Form Request → controller → existing service or action → persistence**. Laravel resolves the Form Request before entering the controller method. A simple controller can call Eloquent directly. An existing module can keep its handlers. The team requires the validation boundary and cohesive behavior. It does not require a particular number of classes.
+
+## Comment policy
+
+The shared default is concise English prose where the project has no language policy. To make English mandatory for your team, include this instruction in your project's conventions.
+
+> Write code comments in English only. Preserve translated messages, localized UI, data, license text and tool directives. Keep a short reason when the rule would otherwise be easy to break.
+
+A comment such as `// Save the order` above `$order->save()` adds little. A verified constraint such as `// Settle at the accepted quote, even after a price update.` can prevent a costly mistake. Check build and test consumers before deletion.
+
+## Reporting results
+
+For one small fix, describe the change, proof and remaining uncertainty in a few lines. For large changes, separate each group of edits and its verification. Record existing staged, unstaged and untracked work before editing.
+
+| Report section | What to include |
+|---|---|
+| Scope | Files or workflows inspected, changed, preserved and excluded. State how any counts were measured. |
+| Decisions | Reason for the change, contract preserved, deferred work and risks. |
+| Verification | Baseline and final results, command or selection, environment, exclusions and actual evidence for each capability. |
+| Delivery | What remains local, staged, committed, pushed or deployed, when relevant. |
+
+For example, if a suite passes 95 tests including 12 invoice cases and excludes HTTPS, report **95 passed, including 12 invoice cases. HTTPS was excluded.** Zero skipped tests in the selected suite says nothing about excluded groups.
 
 ## Further reading and design decisions
 
@@ -55,6 +90,12 @@ of our quality rules. No edits. Separate optional suggestions.
 $laravel-quality-cleanup Clean only the catalog module. Verify dead code
 and injected dependencies before removal. Preserve public behavior.
 
+$laravel-quality-readable Make the selected controller easier to scan.
+Keep the same view keys, query order and return behavior. No new layers.
+
+$laravel-quality-test Assess checkout coverage. Propose cases for expired
+quotes and retries. Report only, without booting the application.
+
 $laravel-quality-refactor Refactor checkout using the current architecture.
 Fix inline controller validation, mixed responsibilities and repeated queries.
 Characterize current behavior first and run focused tests afterward.
@@ -78,6 +119,9 @@ practice exercise and tell me how to prove I understand it.
 
 ## Supporting material
 
+- [Comment cleanup](../skills/laravel-quality-cleanup/references/comments.md), [deletion checks](../skills/laravel-quality-cleanup/references/dead-code.md) and [unnecessary complexity](../skills/laravel-quality-cleanup/references/unnecessary-complexity.md)
+- [Readability](../skills/laravel-quality-readable/references/readability.md), [naming](../skills/laravel-quality-readable/references/naming.md) and [examples](../skills/laravel-quality-readable/references/examples.md)
+- [Test strategy](../skills/laravel-quality-test/references/test-strategy.md), [isolation](../skills/laravel-quality-test/references/isolation.md), [regression checks](../skills/laravel-quality-test/references/regression.md) and [verification reports](../skills/laravel-quality-test/references/verification.md)
 - [Workflow checks](../skills/laravel-quality-review/references/workflows.md) and [review evidence](../skills/laravel-quality-review/references/proof.md)
 - [Design and responsibility decisions](../skills/laravel-quality-refactor/references/design.md)
 - [Version guidance](../skills/laravel-quality-modern/references/versions.md) and the optional [read-only metadata helper](../skills/laravel-quality-modern/scripts/profile.py)

@@ -1,0 +1,7 @@
+# Establish a trustworthy comparison
+
+1. Identify the starting revision and any relevant uncommitted work. Use an equivalent isolated snapshot when necessary. A clean checkout of HEAD omits pending edits. Never reset or stash unrelated work for a baseline.
+2. For a defect, define the expected business outcome first. Where feasible, demonstrate a failing case on the prior behavior, verify the failure reason and run it again after the fix. If the old version is unavailable, say the failure was not reproduced. For a refactor, characterize required behavior first.
+3. Prefer explicit fixture relationships, deterministic clocks and realistic boundaries. Assert observable outcomes including unchanged state on rejection. Avoid asserting a comment, source layout or internal method call unless it is itself a required contract.
+4. Match the installed runner and CI profile. For instance, select an existing test file with `vendor/bin/pest tests/Feature/OrderTest.php` or `vendor/bin/phpunit tests/Feature/OrderTest.php` if present. Expand to related consumers and broader suites as warranted. Validate that the filter actually selected tests.
+5. Compare failures and exclusions by name. If a test breaks after removing a comment, identify the user's actual requirement before changing its assertion. Never loosen a test, suppress warnings or regenerate snapshots solely to obtain green output. Recheck after the final edit.

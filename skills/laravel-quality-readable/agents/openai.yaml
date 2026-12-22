@@ -1,0 +1,4 @@
+interface:
+  display_name: "Laravel Quality Readable"
+  short_description: "Clarify Laravel layout and local names without redesign"
+  default_prompt: "Use $laravel-quality-readable to make this method easier to read while preserving behavior and public names."

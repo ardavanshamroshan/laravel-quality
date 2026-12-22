@@ -19,6 +19,10 @@ State evidence separately from impact. A reproduced failure has a command or fix
 
 With no actionable findings, say so and name material gaps. For a broad audit, summarize strengths, exact coverage, priority fixes, structural work and optional modernization. Give scores only when requested, state weights, mark missing evidence and keep the scoring subject explicit.
 
+## Check a completion report
+
+Match each claim to the exact revision, command, suite, data engine and execution mode. Keep overlapping groups separate. Compare assertion changes with the original acceptance criterion, particularly after deleting comments, editing fixtures or refreshing snapshots. Distinguish counts of files touched in a batch from the complete diff against the initial working tree. Report missing evidence without implying a failed run.
+
 ## Test proportional to the change
 
 1. Read the existing test runner, environment overrides, cached configuration, migrations, base test case, external services and CI commands. Avoid copying secrets. Framework test helpers can reset databases. Use a verified disposable target, sandboxed storage and fakes for real delivery, payments and third parties. If unavailable, report the limitation and perform the safe checks.

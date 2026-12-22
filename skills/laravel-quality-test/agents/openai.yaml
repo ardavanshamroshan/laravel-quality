@@ -1,0 +1,4 @@
+interface:
+  display_name: "Laravel Quality Test"
+  short_description: "Plan regression coverage and verify isolated test runs"
+  default_prompt: "Use $laravel-quality-test to assess order test coverage and propose regression cases without edits or execution."

@@ -2,6 +2,13 @@
 
 Choose rows by the operation under review. Each is a question to investigate, never an automatic finding. Follow the value or action across layers until you can explain a concrete outcome. For a broad audit, report which paths were sampled.
 
+## Reading a mixed change
+
+Separate layout, removal, structural changes and intentional behavior. A combined diff can hide a change to a pricing rule or a weakened assertion. Trace each independently. For a read-only report, treat the proof column as proposed checks unless existing results are available.
+
+- When names or comments change, check implicit view keys, framework discovery, PHPDoc shapes, static analysis directives, Tailwind class discovery, localized text and whitespace-sensitive output. Require evidence before claiming a regression.
+- When a new wrapper, guard, helper or flag appears, name the actual decision or contract it owns. Check existing framework facilities and other callers. Do not infer authorship, insist on a new abstraction or discard a real boundary for brevity.
+
 ## Requests and user interfaces
 
 | Signal | Decision to check | Smallest useful proof |
@@ -21,6 +28,8 @@ Choose rows by the operation under review. Each is a question to investigate, ne
 | Accepted input disappears on save | Trace validated keys, explicit mapping, mass assignment, casts, events, columns, defaults and nullability. Keep a narrow allowlist. Consider strict discard detection in development where supported. | Reload from the database and compare all important fields, including a legitimate zero or false. |
 | Nonstandard identifiers or a legacy schema | Match table, connection, key type, incrementing, timestamps, foreign/local/owner keys, pivot names, soft deletes and inverse relationships. Use model key helpers where appropriate. | Persist distinct IDs and traverse both directions. A working forward relation does not prove the inverse. |
 | Business rules live in presentation code | Compare quantity bounds, eligibility, allowed state transitions, actor decisions, rounding, tax, currencies, time zones and expiration boundaries. Identify the owner of each rule. | Verify a boundary time or fractional amount across quote, write, response and display. Use deterministic clocks and explicit precision. |
+| Prices, weights, discounts or derived totals | Identify the authoritative quote, currency, units, scales, precision, rounding stage, tax and discount order. Trace stale quotes, historical prices, zero and missing values separately. | Compare an independently calculated boundary case from input to stored amount and display. Change the live quote after acceptance and check the documented settlement rule. |
+| Time-dependent eligibility | Compare timezone conversion, expiration inclusivity and state transitions across callers. Identify which clock owns the decision. | Freeze the clock immediately before, at and after the boundary. Compare retry and fresh request outcomes. |
 | Check then insert, decrement, append or clear | Define what must hold under simultaneous writes. Use a constraint, atomic conditional write with affected-row check, version comparison or ordered locks inside the transaction. Include all cooperating writers. | Two independent connections on the target database compete for the last unit. Verify winners, remaining stock and untouched unrelated records. |
 | Double submit, timeout or stale form | Identify the operation, actor, scope, payload and expected retry result. Distinguish duplicate requests from different edits. Use atomic idempotency and optimistic version checks when required. | Repeat a request, change its payload, then submit a stale version. Check response, persisted rows and effects separately. |
 | A transaction contains remote calls or dispatches | Keep dependent writes together. Avoid repeating external work on transaction retries. For jobs depending on committed data, check the effective queue connection and dispatch overrides. Use existing `after_commit` behavior or a supported `afterCommit()` where needed. This orders dispatch but cannot guarantee delivery. | Exercise a real outer commit and a rollback on disposable data. Confirm no premature notification and a safe retry. An enclosing test transaction can hide commit behavior. |

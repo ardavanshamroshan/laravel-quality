@@ -21,6 +21,10 @@ Use states such as uninspected, missing, implemented but unverified, verified, i
 5. For an authorized rollout, move one capability at a time. Define who can write during overlap. Avoid mirroring mutations that double-charge, notify or publish twice. Establish an off switch or routing fallback, monitor outcomes, and check that the old reader understands any newly persisted data.
 6. Retire old paths only in an explicitly authorized phase after parity, consumer migration and recovery have been demonstrated. Keep unrelated customer, public and authentication flows working. A flag cannot undo a destructive schema change.
 
+## Multiple execution modes
+
+Where the system supports both in-process and HTTP calls, record evidence for each using equivalent fixtures. Distinguish mocked identity from a live identity provider, cached routes from uncached routes and local checks from deployed behavior. A passing internal request leaves the HTTP path unverified. Report exclusions even when a runner reports zero skips.
+
 ## Concrete acceptance cases
 
 - Authorized action on equivalent fixtures produces equivalent business state with the expected result for each transport.

@@ -1,6 +1,6 @@
 <div align="center">
   <img src="assets/laravel-quality.png" alt="Laravel Quality" width="100%">
-  <p><strong>Eight Laravel and PHP skills for Codex and Cursor.</strong><br>
+  <p><strong>Ten Laravel and PHP skills for Codex and Cursor.</strong><br>
   Review a diff, trace repeated queries and refactor without changing how the app behaves.</p>
   <p><a href="#install"><strong>Install</strong></a> &nbsp;·&nbsp;
   <a href="#skills"><strong>Skills</strong></a> &nbsp;·&nbsp;
@@ -47,7 +47,7 @@ Each skill is a directory of instructions and supporting files. Install only the
 npx skills add ardavanshamroshan/laravel-quality --skill laravel-quality-review --agent cursor
 ```
 
-**Codex · all eight**
+**Codex · all ten**
 
 ```bash
 npx skills add ardavanshamroshan/laravel-quality --skill '*' --agent codex
@@ -75,11 +75,13 @@ if [ ! -e "$dest" ]; then
 fi
 ```
 
-For a personal installation, use `~/.agents/skills/` for Codex or `~/.cursor/skills/` for Cursor. To upgrade manually, compare installed directories with a fresh copy, save local edits and replace complete folders together with their references and license. Avoid installing the same skill in several locations.
+For a personal installation, use `~/.agents/skills/` for Codex or `~/.cursor/skills/` for Cursor. To upgrade manually, compare installed directories with a fresh copy, save local edits and replace complete folders together with their references and license. For v4, update the existing folders as well as adding `laravel-quality-readable` and `laravel-quality-test`. Avoid installing the same skill in several locations.
 
 </details>
 
 ## Skills
+
+**New in v4** · [Readable](skills/laravel-quality-readable/SKILL.md) keeps presentation changes separate from behavior. [Test](skills/laravel-quality-test/SKILL.md) plans coverage or verifies an isolated run. For comment removal, use [Cleanup](skills/laravel-quality-cleanup/references/comments.md).
 
 Each skill runs independently. Pair the `$laravel-quality-` prefix with a name below, as in `$laravel-quality-cleanup`.
 
@@ -87,12 +89,40 @@ Each skill runs independently. Pair the `$laravel-quality-` prefix with a name b
 | :--- | :--- |
 | [`review`](skills/laravel-quality-review/SKILL.md) | Check a diff or workflow for regressions. Read-only. |
 | [`audit`](skills/laravel-quality-audit/SKILL.md) | Find recurring problems across a module or app. Read-only. |
-| [`cleanup`](skills/laravel-quality-cleanup/SKILL.md) | Remove proven dead code and simplify local logic. |
+| [`cleanup`](skills/laravel-quality-cleanup/SKILL.md) | Remove redundant comments, verified dead code and needless complexity. |
+| [`readable`](skills/laravel-quality-readable/SKILL.md) | Clarify layout, local names, Blade and test code. |
+| [`test`](skills/laravel-quality-test/SKILL.md) | Plan coverage, write regression cases or run isolated checks. |
 | [`refactor`](skills/laravel-quality-refactor/SKILL.md) | Move misplaced logic and fix repeated queries while preserving behavior. |
 | [`modern`](skills/laravel-quality-modern/SKILL.md) | Check PHP and Laravel compatibility before upgrading. |
 | [`security`](skills/laravel-quality-security/SKILL.md) | Implement or verify a specific rule for access or data protection. |
 | [`migrate`](skills/laravel-quality-migrate/SKILL.md) | Move a workflow to a new interface and verify parity. |
 | [`teach`](skills/laravel-quality-teach/SKILL.md) | Turn a code decision into feedback and a practice exercise. |
+
+<details>
+<summary><strong>Try the v4 skills without editing your project</strong></summary>
+
+Use one prompt per conversation.
+
+```text
+$laravel-quality-cleanup
+Review comments in this module.
+Which can go, and which affect tooling?
+Report only.
+```
+
+```text
+$laravel-quality-readable
+Show a clearer version of one query.
+Keep the current behavior. Chat only.
+```
+
+```text
+$laravel-quality-test
+Map the tests for this feature.
+Report gaps. No edits or execution.
+```
+
+</details>
 
 ## How the skills make decisions
 

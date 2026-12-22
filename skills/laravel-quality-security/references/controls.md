@@ -1,0 +1,15 @@
+# Examples of defensive Laravel requirements
+
+Select only the row relevant to the requested control. Use synthetic data in an isolated test environment. Preserve the application's choice of guard, UI, storage and deployment model.
+
+| Required outcome | Implementation decision | Evidence to retain |
+|---|---|---|
+| Only assigned staff can edit an invoice | Reuse the existing server-side decision for the actor, workspace and invoice. Apply it to the relevant web, API or component operation. Keep list visibility and edit permission distinct. | An assigned and an unassigned staff fixture have the documented outcomes. On denial, no invoice mutation, delivery or other business effect occurs. Preserve required audit records. |
+| A customer may change a delivery note | Map validated fields, including allowed nested keys, for that operation. Derive ownership, price and state from authoritative sources. Keep model write configuration separate from field permissions. | Verify the saved note, unchanged server-owned values and exact visible response fields. Check the same rules on any requested bulk path. |
+| A private document stays private | Apply the agreed size and content-type rules, use storage-managed names and private visibility, and enforce the download policy. Define cleanup for failed writes. | With fake storage and synthetic files, check upload, rejected input, authorized retrieval and cleanup. Verify actual storage visibility separately before claiming production equivalence. |
+| The browser keeps its protection during an interface change | Preserve cookie, session lifecycle, CSRF, escaping, response headers and rate-limit requirements for the actual client. Maintain the chosen token model for non-browser clients. | Check the intended middleware and the relevant client flow. Tests with middleware disabled cannot establish that it ran. |
+| Reports show only the permitted subset | Scope reads, bind query values and map allowed sort keys to known columns. Use the existing response contract. Scope caches and queued exports to the intended recipient and permissions. | Compare expected fields and rows for two approved fixture roles, including cache reuse. Verify refresh after a permission change per the product rule. |
+| Operational output contains no sensitive data | Use minimal structured context, redact protected values, keep production debug output off and exclude real credentials from examples and artifacts. | With synthetic markers, assert the intended response and redacted log fields on an expected failure. Do not print the protected contents. |
+| Apply an approved dependency correction | Use the maintainer's published fixed versions and the supported runtime. Keep updates scoped to approved packages and necessary dependencies. | Compare manifest and lock changes, run affected behavior tests and record deployment or worker restart status separately. |
+
+For permission decisions, record the expected result before testing. A validation error on otherwise invalid input cannot prove that a permission check ran. Use a valid fixture for the permission case and an authorized actor for the validation case.

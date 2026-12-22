@@ -1,0 +1,4 @@
+interface:
+  display_name: "Laravel Quality Review"
+  short_description: "Review a Laravel change with evidence"
+  default_prompt: "Use $laravel-quality-review to review the current diff and report confirmed issues and missing tests without edits."

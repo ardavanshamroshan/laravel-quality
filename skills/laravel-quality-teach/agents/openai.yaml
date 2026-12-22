@@ -1,0 +1,4 @@
+interface:
+  display_name: "Laravel Quality Teach"
+  short_description: "Explain Laravel trade-offs and plan practice"
+  default_prompt: "Use $laravel-quality-teach to explain one decision in my Laravel code and give me an exercise with a measurable goal."

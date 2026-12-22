@@ -1,0 +1,4 @@
+interface:
+  display_name: "Laravel Quality Migrate"
+  short_description: "Plan and verify Laravel interface migrations"
+  default_prompt: "Use $laravel-quality-migrate to map parity between the current Laravel interface and its proposed replacement. Plan only."

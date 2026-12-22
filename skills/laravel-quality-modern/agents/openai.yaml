@@ -1,0 +1,4 @@
+interface:
+  display_name: "Laravel Quality Modern"
+  short_description: "Check PHP and Laravel compatibility before edits"
+  default_prompt: "Use $laravel-quality-modern to check this application for required compatibility changes before suggesting optional updates."

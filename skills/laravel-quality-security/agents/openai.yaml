@@ -1,0 +1,4 @@
+interface:
+  display_name: "Laravel Quality Security"
+  short_description: "Implement and test Laravel security requirements"
+  default_prompt: "Use $laravel-quality-security to verify our documented invoice access rules with isolated fixtures and report remaining gaps. No edits."

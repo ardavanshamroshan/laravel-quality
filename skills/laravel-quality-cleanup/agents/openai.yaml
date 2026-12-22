@@ -1,0 +1,4 @@
+interface:
+  display_name: "Laravel Quality Cleanup"
+  short_description: "Simplify Laravel code and remove verified waste"
+  default_prompt: "Use $laravel-quality-cleanup to clean up the selected Laravel files while preserving behavior and public contracts."

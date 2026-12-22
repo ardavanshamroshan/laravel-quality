@@ -1,0 +1,4 @@
+interface:
+  display_name: "Laravel Quality Refactor"
+  short_description: "Refactor a Laravel workflow in its existing design"
+  default_prompt: "Use $laravel-quality-refactor to refactor this Laravel workflow in place and verify its behavior."

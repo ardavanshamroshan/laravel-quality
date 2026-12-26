@@ -1,11 +1,16 @@
 # Before executing project code
 
-Read the runner, bootstrap, base test case, setup and teardown, test traits, CI configuration and relevant scripts first. Check effective targets without displaying secrets. See the installed version's testing documentation, for example [Laravel testing environments](https://laravel.com/docs/13.x/testing#environment).
+Decide whether each selected case has a safe execution target. A testing label, a path name or a database name is insufficient. Determine the behavior of setup, teardown, traits and bootstrap from the relevant non-sensitive source.
 
-- **Configuration.** Reconcile process overrides, `phpunit.xml`, `.env.testing` and any cached configuration. A testing label alone cannot establish isolation. Avoid clearing a shared cache or changing a developer's environment.
-- **Data.** Confirm every connection used by migrations, seeders, factories, tenant switching and cleanup is disposable. Database refreshes and parallel workers can reset or create databases. Use separate targets per worker. In-memory SQLite cannot establish server-specific SQL or lock semantics.
-- **State.** Isolate Redis, sessions, locks, queues, filesystem roots, storage and browser fixtures from real data. Prefixes do not make a whole-store flush safe. Use disposable infrastructure for destructive operations. Keep active workers away from test messages.
-- **Delivery.** Fake payment, SMS, mail, webhooks and other remote effects before their first use. For Laravel HTTP clients use selective fakes and prevent stray requests where supported. Other SDKs and subprocesses need their own isolation. Never infer external delivery from a fake.
-- **Tooling.** Build in an isolated directory if assets or caches could overwrite existing work. Check that browser targets and deployment script tests use local fixtures. Do not deploy, install dependencies or start live integrations as part of routine verification.
+## Evidence required
 
-If isolation is uncertain, describe which dependency blocks the run and the smallest safe alternative. A pure unit test is independent only if its bootstrap is independent too.
+- Use an existing isolated harness with a documented, non-sensitive summary of the effective resources, or self-contained tests that construct all resources in memory without booting the application. The summary must cover the selected run and all its workers. A stale CI result or an assumed default is insufficient.
+- Never inspect private configuration files, process variables, generated caches or raw connection strings. Never request their values. If an override could change the target, require a trusted isolation check that reports only the result and resource type. If none exists, skip that run and identify the missing assurance.
+- Keep writes within the disposable fixture. Account for all connections used by migrations, factories, tenant switching and teardown. Each worker needs its own resources. An in-memory test cannot establish server-specific locking semantics.
+- Require dedicated ephemeral state for queues, locks, caches, sessions and file storage. Reject tasks that could affect a shared service. A key prefix alone is insufficient. Keep the developer's services and settings unchanged.
+- Verify that outbound delivery is blocked before application bootstrap. Use fakes for mail, payments, webhooks and other remote effects. Check subprocess boundaries separately. A fake cannot prove live delivery.
+- Use only the requested test selection and existing tooling. Keep generated assets in an isolated workspace. Skip checks requiring deployment or live integrations.
+
+## Example decision
+
+An order test uses an in-memory connection, but a listener also dispatches to a queue with an unknown target. Plan the queue assertion and report that the listener prevents a verified isolated run. A pure calculation test may proceed only if its own bootstrap is independent and execution was requested.

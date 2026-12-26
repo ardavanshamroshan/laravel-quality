@@ -13,3 +13,9 @@ The [December 23 skills.sh report from Snyk](https://www.skills.sh/ardavanshamro
 For a separate testing task, choose [Laravel Quality Test](../skills/laravel-quality-test/SKILL.md) and specify the permitted work and isolated target. For a strict read-only boundary, also use the host's read-only controls. Instructions alone cannot enforce operating-system permissions.
 
 These are changes to the skill. The linked report is controlled by the external scanner and may cover a different revision.
+
+## Follow-up on December 26
+
+The refreshed review report lists W011 for reading contributor-authored diffs. The earlier W007 and W013 findings are absent from that report. A review still requires inspecting the selected change. The instructions explicitly treat this input as untrusted evidence.
+
+The separate [test skill](../skills/laravel-quality-test/SKILL.md) now requires a non-sensitive isolation summary from a trusted harness or a self-contained in-memory fixture. If effective isolation is unknown, the affected test stays a plan. The [isolation guide](../skills/laravel-quality-test/references/isolation.md) explains how to handle a second connection or an unknown queue.

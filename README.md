@@ -11,7 +11,7 @@
 
 # Laravel Quality
 
-[Handbook](https://ardavanshamroshan.github.io/ai-skills/skills/laravel-quality) · [Release v4.1.0](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.1.0) · [30-second walkthrough](https://github.com/ardavanshamroshan/laravel-quality/releases/download/v4.1.0/laravel-quality.mp4) · [Evaluation](docs/evaluation.md)
+[Handbook](https://ardavanshamroshan.github.io/ai-skills/skills/laravel-quality) · [Release v4.1.1](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.1.1) · [30-second walkthrough](https://github.com/ardavanshamroshan/laravel-quality/releases/download/v4.1.1/laravel-quality.mp4) · [Evaluation](docs/evaluation.md)
 
 **One order hides the extra query.** With 20 orders and 20 customers, the [SQLite exercise](examples/orders/) goes from 21 reads to two while preserving the ordered rows.
 
@@ -29,7 +29,7 @@ npx skills add ardavanshamroshan/laravel-quality --skill laravel-quality-review 
 
 Open a fresh chat in your project. Try this on an order listing that shows the customer for each order.
 
-**Review stops at the report.** It treats patch text as untrusted, excludes private configuration and proposes checks without booting the app or running tests. Use the separate test skill for authorized execution. [Review scope and audit response](docs/review-scope.md)
+**Review stops at the report.** It treats patch text as untrusted, excludes private configuration and proposes checks without booting the app or running tests. The separate test skill requires verified disposable resources for authorized execution. Without isolation evidence it stays in planning mode. [Review scope and audit response](docs/review-scope.md)
 
 ## See it in action
 
@@ -157,7 +157,7 @@ Have a Laravel example where a skill recommends an unnecessary abstraction or mi
 
 ## Installation and compatibility
 
-Use the Skills CLI for a single skill or the [release ZIP](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.1.0) for a complete package. The ZIP contains `skills/` and a Cursor plugin manifest. For a manual project install, copy the desired skill directory, including its supporting files, into `.agents/skills/` for Codex or `.cursor/skills/` for Cursor. Keep a single copy per agent.
+Use the Skills CLI for a single skill or the [release ZIP](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.1.1) for a complete package. The ZIP contains `skills/` and a Cursor plugin manifest. For a manual project install, copy the desired skill directory, including its supporting files, into `.agents/skills/` for Codex or `.cursor/skills/` for Cursor. Keep a single copy per agent.
 
 | Target | Scope |
 | --- | --- |

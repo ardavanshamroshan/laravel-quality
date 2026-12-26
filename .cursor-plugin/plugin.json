@@ -1,7 +1,7 @@
 {
   "name": "laravel-quality",
   "displayName": "Laravel Quality",
-  "version": "4.1.0",
+  "version": "4.1.1",
   "description": "Review Laravel changes from source and test Eloquent query growth with a reproducible SQLite example.",
   "author": {
     "name": "Ardavan Shamroshan",

@@ -6,7 +6,7 @@
 
 <h1 dir="rtl" lang="fa">تحلیل و بازآرایی کد با Laravel Quality</h1>
 
-<p dir="rtl" lang="fa"><a href="examples/orders/README.md">مثال عملی</a> · <a href="https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.1.0">دریافت نسخهٔ <bdi dir="ltr">v4.1.0</bdi></a> · <a href="docs/evaluation.md">نتیجهٔ ارزیابی به انگلیسی</a></p>
+<p dir="rtl" lang="fa"><a href="examples/orders/README.md">مثال عملی</a> · <a href="https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.1.1">دریافت نسخهٔ <bdi dir="ltr">v4.1.1</bdi></a> · <a href="docs/evaluation.md">نتیجهٔ ارزیابی به انگلیسی</a></p>
 
 <p dir="rtl" lang="fa">مهارت بازبینی فقط کد منبع را می‌خواند. برای اجرای آزمون‌ها از مهارت جداگانهٔ آزمون استفاده کنید.</p>
 

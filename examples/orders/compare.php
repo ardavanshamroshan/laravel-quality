@@ -58,8 +58,13 @@ $read = static function (int $limit, bool $eager) use ($connection): array {
 foreach ([1, 20] as $size) {
     [$before, $lazy] = $read($size, false);
     [$after, $eager] = $read($size, true);
-    if (count($before) !== $size || $before !== $after || $lazy !== $size + 1 || $eager !== 2) {
-        throw new RuntimeException("Unexpected rows or query counts for $size order(s).");
+    // Equal results alone would let two identically wrong listings pass.
+    $expected = array_map(static fn (int $id): array => [$id, "Customer $id"], range(1, $size));
+    if ($before !== $expected || $after !== $expected) {
+        throw new RuntimeException("Wrong order IDs, customer names or ordering for $size order(s).");
+    }
+    if ($lazy !== $size + 1 || $eager !== 2) {
+        throw new RuntimeException("Expected ".($size + 1)." lazy and 2 eager reads, got $lazy and $eager.");
     }
     printf("%d order(s) | lazy %d | eager %d | identical rows\n", $size, $lazy, $eager);
 }

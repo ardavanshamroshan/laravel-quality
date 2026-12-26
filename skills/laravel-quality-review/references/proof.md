@@ -23,21 +23,15 @@ With no actionable findings, say so and name material gaps. For a broad audit, s
 
 Match each claim to the exact revision, command, suite, data engine and execution mode. Keep overlapping groups separate. Compare assertion changes with the original acceptance criterion, particularly after deleting comments, editing fixtures or refreshing snapshots. Distinguish counts of files touched in a batch from the complete diff against the initial working tree. Report missing evidence without implying a failed run.
 
-## Test proportional to the change
+## Describe a regression case
 
-1. Read the existing test runner, environment overrides, cached configuration, migrations, base test case, external services and CI commands. Avoid copying secrets. Framework test helpers can reset databases. Use a verified disposable target, sandboxed storage and fakes for real delivery, payments and third parties. If unavailable, report the limitation and perform the safe checks.
-2. Reproduce a defect with a failing example when feasible. For a refactor, characterize the observable behavior before moving code. Do not memorialize a known bug as the intended contract. Preserve any intentional behavior change as a separate assertion.
-3. Choose evidence by boundary.
+Give the smallest fixture, action, observable assertion and counterexample. Use synthetic values. A test plan is the end of the review. All runtime checks belong to a separate testing task.
 
-| Change | Useful evidence |
-|---|---|
-| Pure rules or value objects | Unit cases for boundaries, precision, invalid inputs and state transitions |
-| Eloquent or schema | Database test with distinct keys, reload, inverse relations, defaults and affected constraints |
-| HTTP, component or API | Actor and scope, success, validation and denial. Assert shape, side effects, redirect destination or visible page. |
-| Browser behavior | Component checks, relevant bundle/type checks, one real interaction path when feasible |
-| Concurrent writes | Two real connections on the intended engine, retry and final state. A sequential in-memory test cannot establish locking behavior. |
-| Queue or integration | Dispatch timing, handler outcome, duplicated delivery and upstream failure. A fake provider does not prove live delivery. |
-| Namespace, provider or framework change | Discovery, bindings, serialized references, autoloading, affected entry points and broad regression suite |
-
-4. Use project-pinned tools when present. Examples after isolation checks include `php artisan test --filter=BookingTest`, `vendor/bin/pest tests/Feature/BookingTest.php` or `vendor/bin/phpunit --filter BookingTest`. Choose the installed runner. Use existing Pint in check mode and configured PHPStan/Larastan or project equivalents. Do not add tools to satisfy a checklist or run automatic rewrites for a read-only task.
-5. Widen to related tests, downstream consumers and the full suite when impact warrants or requested. Compare failures and skips by name with baseline. Recheck after the last change. Report exact scope, engine, pass/fail/skip counts when known and any checks not run. Never claim zero regressions from a partial run.
+| Change | Evidence to propose |
+| --- | --- |
+| Pure decision | Inputs immediately below, at and above the threshold |
+| Relation or schema | Distinct parent and child keys, expected order and field values |
+| HTTP or component | Expected response, visible state, validation and denial for the relevant actors |
+| Concurrent writes | Two independent operations on the target engine and the final invariant |
+| Queue | Expected number, order and timing of effects, including duplicate delivery |
+| Provider or namespace | Discovery, bindings, serialized references and affected consumers |

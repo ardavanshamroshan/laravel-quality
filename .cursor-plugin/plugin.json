@@ -1,0 +1,21 @@
+{
+  "name": "laravel-quality",
+  "displayName": "Laravel Quality",
+  "version": "4.1.0",
+  "description": "Review Laravel changes from source and test Eloquent query growth with a reproducible SQLite example.",
+  "author": {
+    "name": "Ardavan Shamroshan",
+    "url": "https://github.com/ardavanshamroshan"
+  },
+  "license": "MIT",
+  "homepage": "https://ardavanshamroshan.github.io/ai-skills/skills/laravel-quality",
+  "repository": "https://github.com/ardavanshamroshan/laravel-quality",
+  "keywords": [
+    "laravel",
+    "php",
+    "eloquent",
+    "code-review",
+    "regression-testing"
+  ],
+  "logo": "./.cursor-plugin/logo.svg"
+}

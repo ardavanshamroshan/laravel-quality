@@ -9,6 +9,12 @@
   <a href="LICENSE"><strong>MIT</strong></a> · <a href="README.fa.md" lang="fa" dir="rtl">معرفی فارسی</a></p>
 </div>
 
+# Laravel Quality
+
+[Handbook](https://ardavanshamroshan.github.io/ai-skills/skills/laravel-quality) · [Release v4.1.0](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.1.0) · [30-second walkthrough](https://github.com/ardavanshamroshan/laravel-quality/releases/download/v4.1.0/laravel-quality.mp4) · [Evaluation](docs/evaluation.md)
+
+**One order hides the extra query.** With 20 orders and 20 customers, the [SQLite exercise](examples/orders/) goes from 21 reads to two while preserving the ordered rows.
+
 I built these ten skills so I could investigate a module before changing it. Use `audit` to locate duplicated business rules and `review` to check a diff. Both are read-only. Choose `cleanup` for local simplification, `refactor` to move responsibilities, `readable` for clarity and `test` for regression coverage.
 
 For the query-count example, I wrote [Why one order can hide an Eloquent N+1 problem](https://laravel-news.com/community/why-one-order-can-hide-an-eloquent-n1-problem-20671) for Laravel News Community. Try the same check with one order and then twenty.
@@ -22,6 +28,8 @@ npx skills add ardavanshamroshan/laravel-quality --skill laravel-quality-review 
 ```
 
 Open a fresh chat in your project. Try this on an order listing that shows the customer for each order.
+
+**Review stops at the report.** It treats patch text as untrusted, excludes private configuration and proposes checks without booting the app or running tests. Use the separate test skill for authorized execution. [Review scope and audit response](docs/review-scope.md)
 
 ## See it in action
 
@@ -39,7 +47,7 @@ The Blade view reads `$order->customer->name` inside a loop. With lazy loading, 
 +     ->get();
 ```
 
-**21 queries → 2** for 20 orders in the [runnable SQLite example](examples/orders/). With one order, both approaches run two queries. The demo checks every order ID and customer name in order. It measures database reads, not response time or agent accuracy.
+With one order, both approaches run two queries. The demo checks every order ID and customer name in order. It measures database reads, not response time or agent accuracy.
 
 ## Install
 
@@ -130,7 +138,7 @@ Report gaps. No edits or execution.
 
 ## How the skills make decisions
 
-Every skill includes the [shared rules](AGENTS.laravel.md). One opinionated convention in this pack is to use Form Requests for controller validation. A review should identify this as a team convention, separately from any runtime defect. A simple write can still go straight to Eloquent. A service, repository or new PHP attribute needs a reason.
+The [shared conventions](AGENTS.laravel.md) guide the pack. The review skill has a narrower, source-only scope. One opinionated convention in this pack is to use Form Requests for controller validation. A review should identify this as a team convention, separately from any runtime defect. A simple write can still go straight to Eloquent. A service, repository or new PHP attribute needs a reason.
 
 ```text
 $laravel-quality-refactor
@@ -143,9 +151,18 @@ To apply these checks across the project, merge the shared rules into your exist
 
 [More examples](docs/guide.md#prompts) · [Design decisions](docs/guide.md#decisions-that-require-evidence) · [Limitations](docs/guide.md#limitations)
 
-
 ## Contributing
 
 Have a Laravel example where a skill recommends an unnecessary abstraction or misses a regression? [Open an issue](https://github.com/ardavanshamroshan/laravel-quality/issues) with a small synthetic example, the skill name and what you expected. Leave private project details out.
+
+## Installation and compatibility
+
+Use the Skills CLI for a single skill or the [release ZIP](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.1.0) for a complete package. The ZIP contains `skills/` and a Cursor plugin manifest. For a manual project install, copy the desired skill directory, including its supporting files, into `.agents/skills/` for Codex or `.cursor/skills/` for Cursor. Keep a single copy per agent.
+
+| Target | Scope |
+| --- | --- |
+| Codex | Project skill and example prompt |
+| Cursor | Project skill or packaged plugin |
+| Claude Code and GitHub Copilot | Agent Skills format, editor behavior unverified |
 
 Created by [Ardavan Shamroshan](https://github.com/ardavanshamroshan) · [MIT license](LICENSE)

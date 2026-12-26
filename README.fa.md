@@ -6,6 +6,10 @@
 
 <h1 dir="rtl" lang="fa">تحلیل و بازآرایی کد با Laravel Quality</h1>
 
+<p dir="rtl" lang="fa"><a href="examples/orders/README.md">مثال عملی</a> · <a href="https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.1.0">دریافت نسخهٔ <bdi dir="ltr">v4.1.0</bdi></a> · <a href="docs/evaluation.md">نتیجهٔ ارزیابی به انگلیسی</a></p>
+
+<p dir="rtl" lang="fa">مهارت بازبینی فقط کد منبع را می‌خواند. برای اجرای آزمون‌ها از مهارت جداگانهٔ آزمون استفاده کنید.</p>
+
 <p dir="rtl" lang="fa">این مجموعه را برای بررسی ساختار پروژه‌های لاراول و PHP، پاک‌سازی کد و بازآرایی آن ساختم. هر یک از ده مهارت را می‌توانید جداگانه در کدکس یا کرسر نصب کنید.</p>
 
 <h2 dir="rtl" lang="fa">از کجا شروع کنم؟</h2>
@@ -21,6 +25,10 @@
 ```bash
 npx skills add ardavanshamroshan/laravel-quality --skill laravel-quality-review --agent codex
 ```
+
+<p dir="rtl" lang="fa">در گفت‌وگویی تازه، <code dir="ltr">$laravel-quality-review</code> را انتخاب کنید و این درخواست را بفرستید.</p>
+
+<blockquote dir="rtl" lang="fa">ردیابی کن که نام مشتری در فهرست سفارش‌ها از کجا می‌آید. برای یک سفارش و بیست سفارش تعداد کوئری‌ها را پیش‌بینی کن. فقط گزارش بده.</blockquote>
 
 <p dir="rtl" lang="fa">در <a href="examples/orders">مثال سفارش‌ها</a> با یک سفارش، هر دو روش دو کوئری اجرا می‌کنند. با ۲۰ سفارش از ۲۰ مشتری متفاوت، تعداد کوئری‌ها در بارگذاری تنبل به ۲۱ می‌رسد و در بارگذاری پیشاپیش همان دو کوئری می‌ماند. بررسی کنید شناسهٔ سفارش‌ها و نام مشتری‌ها در هر دو روش یکسان باشد.</p>
 

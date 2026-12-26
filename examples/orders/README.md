@@ -17,7 +17,7 @@ composer install --no-plugins --no-scripts
 php compare.php
 ```
 
-The [script](compare.php) creates one distinct customer per order. It clears the query log before each read, then counts the queries after the relationship has been accessed. A mismatch in rows or query counts fails the run. The two cases exercise Eloquent's default lazy loading and a query with `with('customer')`.
+The [script](compare.php) creates one distinct customer per order. It clears the query log before each read, then counts the queries after the relationship has been accessed. The test constructs the expected ordered pairs independently and checks both result sets against them. Two equally wrong lists fail, even if they agree with each other. A separate assertion checks query growth. The two cases exercise Eloquent's default lazy loading and a query with `with('customer')`.
 
 ## Try the review skill
 

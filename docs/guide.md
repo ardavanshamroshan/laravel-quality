@@ -12,7 +12,7 @@
 | Change when a discount applies | Explicit feature or bug fix | Specify the new business outcome before editing. |
 | Prove the discount boundary | `test` | Choose planning, isolated execution or writing tests. |
 
-For a source-only trial, add **Report only. No edits, app boot or test execution.** The skills can propose verification steps without running them.
+The review skill always stops at a proposed check. For other skills in a source-only trial, add **Report only. No edits, app boot or test execution.** The skills can propose verification steps without running them.
 
 ## Required quality checks
 

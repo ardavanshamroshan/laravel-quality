@@ -1,6 +1,6 @@
-# Issue catalog by workflow
+# Source review by workflow
 
-Choose rows by the operation under review. Each is a question to investigate, never an automatic finding. Follow the value or action across layers until you can explain a concrete outcome. For a broad audit, report which paths were sampled.
+Choose only relevant rows. The last column describes a proposed regression case. Never perform the checks during review. Use supplied, sanitized source only.
 
 ## Reading a mixed change
 
@@ -11,19 +11,19 @@ Separate layout, removal, structural changes and intentional behavior. A combine
 
 ## Requests and user interfaces
 
-| Signal | Decision to check | Smallest useful proof |
+| Signal | Decision to check | Suggested test (plan only) |
 |---|---|---|
 | Route definitions, binding or middleware changed | Verify route names, verbs, order, parameters, scope, guards, rate limits and intended redirects. Reuse named routes where they already represent the link. Adopt typed binding only when custom keys, nested scope and missing-record behavior agree. | Exercise a valid route, a missing record and the expected denial. Follow redirects to the real page. |
 | The same input appears in a form, component and JSON request | Check Form Requests for validating controller input and native validation at other boundaries. Compare required versus optional fields, omission versus null, enum values, array keys, normalization, date formats and field-level messages. Use only allowed inputs. Derive protected values from trusted context. | Send a valid example, a boundary case and an invalid example. Assert the persisted values and error shape. |
 | Authentication treated as ownership | Identify principal, effective actor, tenant, resource relationship and policy. Query through explicit relationships. Validate both list and record scope. | Fixtures with deliberately different identifiers, missing association and a legitimate second account. Confirm intended visibility and unchanged state on denial. |
-| REST resources or service endpoints | Preserve status codes, headers, errors, field names, numeric types, omitted vs null fields, pagination, filtering, ordering and version conventions. Select fields explicitly with the existing serializer or a Resource when helpful. Introduce versioning only with a consumer compatibility plan. | Run consumer or schema assertions for success, validation and errors. Compare the actual JSON envelope, including conditional relationships. |
+| REST resources or service endpoints | Preserve status codes, headers, errors, field names, numeric types, omitted vs null fields, pagination, filtering, ordering and version conventions. Select fields explicitly with the existing serializer or a Resource when helpful. Introduce versioning only with a consumer compatibility plan. | Consumer or schema assertions for success, validation and errors. Compare the actual JSON envelope, including conditional relationships. |
 | Blade templates, Livewire actions or repeated components | Trace mount, hydration, validation, authorization, action, events and render. Keep essential writes out of render and repeated lifecycle callbacks. Move repeated SQL and decisions out of templates. Preserve CSRF, escaping, focus and form behavior. | Use component and HTTP tests for input, rerender, submit twice, error display and navigation. |
-| Inertia, Vue, React, Alpine or SPA | Trace props, payload types, generated route references, translations and client-side state. Maintain loading, empty, failure and retry behavior. Keep server-side decisions authoritative. | Exercise the actual form or component with returned errors. Run the affected build/type checks. Check keyboard interaction and layout where UI changed. |
+| Inertia, Vue, React, Alpine or SPA | Trace props, payload types, generated route references, translations and client-side state. Maintain loading, empty, failure and retry behavior. Keep server-side decisions authoritative. | Exercise the actual form or component with returned errors. Check keyboard interaction and layout where UI changed. |
 | Search, filters, UI controls or documentation promise a capability | Verify real request handling, scope, stable ordering, pagination links and downstream effect. | Follow one user action end to end. Label placeholders or stale documentation separately from regressions. |
 
 ## Persistence and consistency
 
-| Signal | Decision to check | Smallest useful proof |
+| Signal | Decision to check | Suggested test (plan only) |
 |---|---|---|
 | Accepted input disappears on save | Trace validated keys, explicit mapping, mass assignment, casts, events, columns, defaults and nullability. Keep a narrow allowlist. Consider strict discard detection in development where supported. | Reload from the database and compare all important fields, including a legitimate zero or false. |
 | Nonstandard identifiers or a legacy schema | Match table, connection, key type, incrementing, timestamps, foreign/local/owner keys, pivot names, soft deletes and inverse relationships. Use model key helpers where appropriate. | Persist distinct IDs and traverse both directions. A working forward relation does not prove the inverse. |
@@ -38,7 +38,7 @@ Separate layout, removal, structural changes and intentional behavior. A combine
 
 ## Runtime, performance and delivery
 
-| Signal | Decision to check | Smallest useful proof |
+| Signal | Decision to check | Suggested test (plan only) |
 |---|---|---|
 | Query count follows item count | Trace relations, resources, scopes, accessors and render loops. Use eager loading for traversed relations and precomputed aggregates for explicit getter queries. Where supported, local or test Eloquent strictness can help surface lazy loads, discarded writes and missing attributes. | Compare the same request with one and twenty rows. Count repeated query shapes without logging private bindings. Eager loading can use multiple queries. Look for growth per row. |
 | Unbounded listing, export or import | Bound page size, stream output when useful and check plans. When updates change filter membership, prefer keyset iteration such as `chunkById()` or `lazyById()` with a stable, unique key and compatible ordering. Define the batch cutoff. | Use more rows than a batch, change the filtered state and compare processed IDs. Check peak memory, skipped rows, duplicates and restart after partial failure. |
@@ -46,5 +46,5 @@ Separate layout, removal, structural changes and intentional behavior. A combine
 | Jobs, notifications, listeners, schedules or commands | Preserve synchronous results callers rely on. Queue slow, deferrable work only with a worker and failure plan. After-response execution suits tiny expendable tasks. Check overlap, retries, actor context, serialized jobs and failure visibility. | Assert dispatch and execute a representative handler. Repeat delivery and check the final state and number of effects. A fake dispatch cannot prove worker behavior. |
 | External HTTP | Set connection and total budgets to fit the caller and worker deadlines, including backoff. Distinguish transport errors, HTTP failures and an unknown outcome after a write. Retry only when repeat effects are controlled. | For supported Laravel clients, combine targeted `Http::fake()` responses with `Http::preventStrayRequests()`. Assert payload and count. Simulate a timeout and an error response. Fake other SDKs at their own boundary. |
 | Files and media | Preserve file validation, storage visibility, authorized access and orphan cleanup. | Use temporary storage and synthetic files. Exercise success and partial failure. Identify unverified live behavior. |
-| Long-lived workers or configuration | Keep `env()` reads in configuration and use `config()` in application code. Check provider registration, scoped dependencies, worker reload assumptions, log redaction and error reporting. | Exercise two contexts. Verify relevant config, route or view caches in an isolated build matching deployment. Avoid clearing shared caches. Never assume deployment or worker restart. |
-| Missing tests or style drift | Use existing CI, formatter and static analysis settings. Favor feature tests for HTTP workflows, focused unit tests for pure rules and explicit factory relationships. For a fixed defect, retain a regression case that fails on the prior behavior where feasible. | Compare baseline and final failures. For engine-dependent behavior use an isolated instance of the production engine. Report substitute-driver limits. |
+| Long-lived workers | Trace the lifetime of request-specific state in service bindings and shared objects. | Two consecutive requests with different actors must keep their state separate. |
+| Missing tests | Compare changed assertions to the original requirement. | A case that fails on the previous behavior and passes on the intended behavior. |

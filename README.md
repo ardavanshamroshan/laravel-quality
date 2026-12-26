@@ -1,13 +1,17 @@
 <div align="center">
   <img src="assets/laravel-quality.png" alt="Laravel Quality" width="100%">
   <p><strong>Ten Laravel and PHP skills for Codex and Cursor.</strong><br>
-  Review a diff, trace repeated queries and refactor without changing how the app behaves.</p>
+  Audit a module, clean up PHP, refactor shared logic and test the result.</p>
   <p><a href="#install"><strong>Install</strong></a> &nbsp;·&nbsp;
   <a href="#skills"><strong>Skills</strong></a> &nbsp;·&nbsp;
   <a href="docs/guide.md#prompts"><strong>Prompts</strong></a> &nbsp;·&nbsp;
   <a href="docs/guide.md"><strong>Engineering guide</strong></a> &nbsp;·&nbsp;
-  <a href="LICENSE"><strong>MIT</strong></a></p>
+  <a href="LICENSE"><strong>MIT</strong></a> · <a href="README.fa.md" lang="fa" dir="rtl">معرفی فارسی</a></p>
 </div>
+
+I built these ten skills so I could investigate a module before changing it. Use `audit` to locate duplicated business rules and `review` to check a diff. Both are read-only. Choose `cleanup` for local simplification, `refactor` to move responsibilities, `readable` for clarity and `test` for regression coverage.
+
+For the query-count example, I wrote [Why one order can hide an Eloquent N+1 problem](https://laravel-news.com/community/why-one-order-can-hide-an-eloquent-n1-problem-20671) for Laravel News Community. Try the same check with one order and then twenty.
 
 ## Start with a read-only review
 

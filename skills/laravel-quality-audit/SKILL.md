@@ -1,6 +1,6 @@
 ---
 name: laravel-quality-audit
-description: Audit a Laravel application or module for architecture tradeoffs, unnecessary layers, cross-module coupling, recurring defects and test gaps. Read-only. Use review for a specific diff.
+description: Audit a Laravel application or module for architecture tradeoffs, unnecessary layers, cross-module coupling, orphan files and folders, recurring defects and test gaps. Read-only. Use review for a specific diff.
 license: MIT
 ---
 
@@ -13,6 +13,8 @@ Report in chat from named local source and supplied, sanitized evidence. Follow 
 - Identify the snapshot and requested capabilities from routes, UI entry points, providers, schedules and workers as available. With no trusted baseline, leave the origin of issues unknown.
 - For a broad audit, sample a representative read, write, high-impact transition, background or cross-interface path and a healthy comparison where available. Expand the sample before calling a pattern systemic.
 - For full coverage, account for every requested capability. Group equivalent paths only when they share the relevant decision. Distinguish inventory only, partial trace, complete source trace and uninspected work. Record tests inspected and supplied runtime evidence separately. Give denominators only for known inventories.
+
+For project-wide audits and orphan investigations, inventory the physical source directories even when workflow traces are sampled. Include untracked paths, hidden entries, empty leaves and their recursively empty ancestors. Git diffs omit empty folders. Compare declarations and old namespaces with autoload mappings, registered providers, configuration, commands, route handlers, Livewire and Blade discovery, build entries, dynamic assets and persisted consumers. Separate required, misplaced, removable and unverified candidates. Report exclusions and distinguish inventory from proven reachability. Preserve the read-only boundary.
 
 ## Investigate
 

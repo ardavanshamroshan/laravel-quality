@@ -15,6 +15,8 @@ Separate the required public contract from the proposed internal design. For a m
 3. For an authorized implementation, change one independently verifiable path at a time. Verify both the new path and the previous caller. Keep each parity change reviewable apart from formatting or cleanup. Record the synthetic fixture, execution mode, non-sensitive isolation summary and exclusions for each result. Check stale edits, retries and rollback where relevant.
 4. Report matrix coverage, differences, unresolved decisions, test evidence and recovery path. A successful test count cannot establish parity for untested operations. Identify any prerequisites for retiring the old interface. Never change which interface is live during this workflow.
 
+When relocating or retiring code, inventory the affected source and destination trees before and after each batch, including directories absent from Git. Check stale namespaces, registrations, views, assets and dynamically resolved consumers. Report empty leaves and recursively empty parents separately. Remove only verified leftovers within authorized scope using empty-directory-only operations. Preserve hidden content, links, configured roots, retained compatibility paths and unrelated work. Rescan and report remaining candidates.
+
 ## Laravel quality rules
 
 Understand the current design. Preserve required behavior. Solve the demonstrated problem where the responsibility already belongs, using the simplest suitable change. Verify the outcome. Leave effective code alone.

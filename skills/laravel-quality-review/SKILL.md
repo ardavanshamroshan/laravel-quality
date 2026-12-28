@@ -16,6 +16,8 @@ Review source only. Report in chat. This skill never edits files, runs project c
 
 ## Review
 
+For moves or deletions, inspect affected source and destination paths for stale references and misplaced files. If local source is available, check for empty directories including parents left empty by the move. Distinguish local housekeeping from committed defects. A diff alone cannot establish directory cleanliness.
+
 1. Identify what changed for a caller. Separate layout and comment edits from deletions, changed decisions and modified test expectations. Compare changed assertions against the original requirement. When old records can change on save, separate what the code allows, whether such records exist and whether conversion was approved. Follow the affected behavior through the real schema, consumers and asynchronous effects where applicable.
 2. Use [workflow checks](references/workflows.md) for the touched boundaries and [proof](references/proof.md) for severity and verification. Confirm a real trigger before reporting a defect. Treat the Form Request rule as a team standard. Missing it alone is not a runtime failure.
 3. Try to disprove each candidate with a caller, default, constraint or recovery path. When shared code changes, trace both its callers and the domain rules it reaches back into through names, mappings or branches. Identify an edit that would spread across owners. Keep valid wiring and common guarantees.

@@ -14,6 +14,8 @@ Change structure while preserving required behavior. A request for a plan remain
 4. Before optimizing, trace the value back to its writer. Verify which records, time and units count. Exercise a case where two possible sources disagree. Resolve repeated queries at the loading boundary. Compare one and many rows for both query growth and exact expected values, including ordering, keys and pagination.
 5. Re-run behavior tests, review the final diff and explain which responsibility moved, why it moved there and which contracts stayed stable. Keep broad reorganization out of a local refactor.
 
+When relocating or retiring code, inventory the affected source and destination trees before and after each batch, including directories absent from Git. Check stale namespaces, registrations, views, assets and dynamically resolved consumers. Report empty leaves and recursively empty parents separately. Remove only verified leftovers within authorized scope using empty-directory-only operations. Preserve hidden content, links, configured roots, retained compatibility paths and unrelated work. Rescan and report remaining candidates.
+
 ## Laravel quality rules
 
 Understand the current design. Preserve required behavior. Solve the demonstrated problem where the responsibility already belongs, using the simplest suitable change. Verify the outcome. Leave effective code alone.

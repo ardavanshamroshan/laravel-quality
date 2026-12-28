@@ -17,6 +17,8 @@ Address confirmed in-scope problems first. Keep optional improvements separate a
 5. Preserve permissions and resource scope separately from validation. Limit writable and visible fields. Preserve applicable query binding, escaping, CSRF and session protections. Keep secrets and private data out of logs, reports and fixtures. Flag conflicts between observed behavior and required protection.
 6. Preserve contracts, data integrity, concurrency and recovery. Bound external calls and large reads. Check timeout, retry and rollback behavior. Preserve shared migration history.
 
+For structural audits, cleanup and file moves, inventory the actual in-scope filesystem including untracked paths and recursively empty directories. Check dynamic consumers before classifying orphans. Rescan after edits and distinguish local leftovers from committed paths. Preserve hidden entries, configured roots, links and runtime directories.
+
 ### Code craftsmanship
 
 Use precise domain names, readable expressions and the project's formatter. Avoid narration, redundant PHPDoc, speculative wrappers and style churn. Keep concise comments for verified non-obvious reasons. Follow the project's comment language. Default to English for new or revised comments. Limit language sweeps to explicit requests. Preserve localized content, useful type information, licenses, directives and any text consumed by tooling or tests. Never infer authorship from style.

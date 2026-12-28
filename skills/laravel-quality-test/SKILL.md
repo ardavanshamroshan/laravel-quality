@@ -14,6 +14,8 @@ Use only trusted, non-sensitive test source and a verified isolated runner. Neve
 4. Follow the [regression workflow](references/regression.md) for baseline, fixtures, assertions and reruns. Keep the installed runner, project conventions and relevant CI settings.
 5. Give a [verification report](references/verification.md) covering what was tested, the actual result and what remains unproven. Never equate test counts with complete feature coverage.
 
+For structural cleanup, verify both the physical workspace and the source contract. Check affected directories directly before and after moves. A clean checkout drops empty directories, so pair local checks with durable assertions for retired namespaces, locations or registrations. Preserve placeholders and intentional discovery roots. Test the guard against a known violation in an isolated fixture and verify the corresponding valid case.
+
 ## Laravel quality rules
 
 Understand the current design. Preserve required behavior. Solve the demonstrated problem where the responsibility already belongs, using the simplest suitable change. Verify the outcome. Leave effective code alone.

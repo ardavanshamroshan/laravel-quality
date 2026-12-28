@@ -6,11 +6,13 @@
 
 <h1 dir="rtl" lang="fa">تحلیل و بازآرایی کد با Laravel Quality</h1>
 
-<p dir="rtl" lang="fa"><a href="examples/orders/README.md">مثال عملی</a> · <a href="https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.2.1">دریافت نسخهٔ <bdi dir="ltr">v4.2.1</bdi></a> · <a href="docs/evaluation.md">نتیجهٔ ارزیابی به انگلیسی</a></p>
+<p dir="rtl" lang="fa"><a href="examples/orders/README.md">مثال عملی</a> · <a href="https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.3.0">دریافت نسخهٔ <bdi dir="ltr">v4.3.0</bdi></a> · <a href="docs/evaluation.md">نتیجهٔ ارزیابی به انگلیسی</a></p>
 
 <p dir="rtl" lang="fa">مهارت بازبینی فقط کد منبع را می‌خواند. برای اجرای آزمون‌ها از مهارت جداگانهٔ آزمون استفاده کنید.</p>
 
 <p dir="rtl" lang="fa">این مجموعه را برای بررسی ساختار پروژه‌های لاراول و PHP، پاک‌سازی کد و بازآرایی آن ساختم. هر یک از ده مهارت را می‌توانید جداگانه در کدکس یا کرسر نصب کنید.</p>
+
+<p dir="rtl" lang="fa">در نسخهٔ <bdi dir="ltr">4.3</bdi> مهارت <code dir="ltr">cleanup</code> ساختار پوشه‌ها را پیش و پس از تغییر بررسی می‌کند. <a href="skills/laravel-quality-cleanup/scripts/inventory.py">ابزار فهرست‌برداری</a> پوشه‌های خالی و پوشه‌هایی را که فقط زیرپوشهٔ خالی دارند گزارش می‌دهد و چیزی را حذف نمی‌کند.</p>
 
 <h2 dir="rtl" lang="fa">از کجا شروع کنم؟</h2>
 

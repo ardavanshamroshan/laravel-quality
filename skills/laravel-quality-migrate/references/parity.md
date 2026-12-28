@@ -14,7 +14,7 @@ Record operations independently. A list endpoint does not cover create, edit, pu
 
 | Operation | Current entry and caller | New entry and caller | Shared owner | Actor and scope | Inputs and result | State and effects | Test evidence | Gap and rollback |
 |---|---|---|---|---|---|---|---|---|
-| Publish draft (example) | Existing editor | Proposed versioned API | Publish operation | Authorized editor in workspace | Draft ID and expected version | Visible article, one event | Pending both paths | Retain editor and disable new writes |
+| Publish draft (example) | Existing editor | Proposed versioned API | Publish operation | Authorized editor in workspace | Draft ID and expected version | Visible article, one event | Pending both paths | Existing editor can read the new state |
 
 Use states such as uninspected, missing, implemented but unverified, verified, intentionally different or blocked. Never claim parity from route counts, generic CRUD tests, or total passing tests. List any untested operations explicitly.
 
@@ -22,16 +22,16 @@ Use states such as uninspected, missing, implemented but unverified, verified, i
 
 1. Record baseline tests and fixture outputs. Keep existing workflows available. Trace operations hidden in components, commands or listeners as well as controller routes.
 2. In the same process, extract shared decisions, queries or actions inside the owning module when necessary. Let web and API adapters call these directly. Avoid loopback HTTP unless a genuine network contract requires it. Preserve web sessions, validation UX and redirects. Prove unchanged behavior before adding another writer.
-3. Add only requested endpoints under the existing versioning and identity scheme. Separate service identity, human actor and workspace. Apply approved policy and audit conventions. Treat a missing required identity as a denied operation. Do not choose a new auth package or infrastructure by default. A read-only pilot can confirm connectivity and response shape.
+3. Add only requested endpoints under the existing versioning and identity scheme. Separate service identity, human actor and workspace. Apply approved policy and audit conventions. Treat a missing required identity as a denied operation. Do not choose a new auth package or infrastructure by default. Use an isolated fixture to check response shape. Report live connectivity as unverified.
 4. Exercise equivalent paths using independent copies of the same fixture and clock. Compare decisions, normalized output, persistence and effects. Allow intentional differences like web redirects versus JSON validation responses. Include a cross-interface edit on a shared fixture to verify stale-write handling.
-5. For an authorized rollout, move one capability at a time. Define who can write during overlap. Avoid mirroring mutations that double-charge, notify or publish twice. Establish an off switch or routing fallback, monitor outcomes, and check that the old reader understands any newly persisted data.
-6. Retire old paths only in an explicitly authorized phase after parity, consumer migration and recovery have been demonstrated. Keep unrelated customer, public and authentication flows working. A flag cannot undo a destructive schema change.
+5. For the release plan, document writer ownership during overlap, risks of duplicate charges or notifications, evidence needed for rollback and compatibility with the old reader. Exercise recovery only on disposable fixtures.
+6. Report unresolved consumers, missing parity evidence and irreversible data changes as release blockers. Keep unrelated customer, public and authentication flows working.
 
 ## Multiple execution modes
 
 Where the system supports both in-process and HTTP calls, record evidence for each using equivalent fixtures. Distinguish mocked identity from a live identity provider, cached routes from uncached routes and local checks from deployed behavior. A passing internal request leaves the HTTP path unverified. Report exclusions even when a runner reports zero skips.
 
-If a write may be retried across cutover or rollback, trace a committed write whose response was lost. Compare the effective actor, workspace, operation, command identity, payload comparison and durable replay store across both paths. A different transport identity can defeat deduplication even when the request key is stable. Propose a cross-mode retry in each supported direction and a distinct legitimate command. Verify a single effect for the retry and independent processing of the new command. If the modes cannot share recovery state, resolve outstanding outcomes before switching writers.
+If a write may be retried across cutover or rollback, trace a committed write whose response was lost. Compare the effective actor, workspace, operation, command identity, payload comparison and durable replay store across both paths. A different transport identity can defeat deduplication even when the request key is stable. Propose a cross-mode retry in each supported direction and a distinct legitimate command. Verify a single effect for the retry and independent processing of the new command. If the modes cannot share recovery state, flag unresolved writes as a cutover blocker.
 
 ## Concrete acceptance cases
 

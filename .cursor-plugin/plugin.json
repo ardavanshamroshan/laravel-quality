@@ -1,7 +1,7 @@
 {
   "name": "laravel-quality",
   "displayName": "Laravel Quality",
-  "version": "4.2.0",
+  "version": "4.2.1",
   "description": "Audit Laravel architecture, review changes across files and design regression tests for data integrity and recovery.",
   "author": {
     "name": "Ardavan Shamroshan",

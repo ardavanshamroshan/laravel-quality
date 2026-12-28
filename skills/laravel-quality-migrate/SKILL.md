@@ -6,14 +6,14 @@ license: MIT
 
 # Migrate Laravel workflows incrementally
 
-Use for interface or consumer replacement, including web to API. Begin with the requested destination and authorized phase. Planning and parity review are read-only. Keep unrelated systems and later rollout phases out of scope.
+Use for interface or consumer replacement, including web to API. Begin with the requested destination and authorized phase. Planning and parity review are read-only. Implementation covers requested application code and isolated parity tests. Live traffic, service settings, deployments and changes to shared data belong to a separate operations task. Describe rollout requirements in the report only.
 
 Separate the required public contract from the proposed internal design. For a material boundary change, use the [boundary decision](references/parity.md#choose-the-boundary) before sequencing work. Challenge unnecessary constraints while honoring the requested destination.
 
 1. Build the [capability and parity matrix](references/parity.md) from the actual code. Trace each caller, effective actor, scope, state change and observable effect. Separate missing capabilities from deliberately different transport behavior.
 2. Reuse existing operations within the same process. Share business decisions where they are identical. Retain interface-specific input and presentation. Avoid introducing an API, new identity package, service boundary or module layout unless the target requires it.
-3. For an authorized implementation, change one independently verifiable path at a time. Verify both the new path and the previous caller. Keep each parity change reviewable apart from formatting or cleanup. Record the fixture, execution mode, effective configuration and exclusions for each result. Check stale edits, retries and rollback where relevant.
-4. Report matrix coverage, differences, unresolved decisions, test evidence and recovery path. A successful test count cannot establish parity for untested operations. Do not cut over or retire the legacy interface without that scope.
+3. For an authorized implementation, change one independently verifiable path at a time. Verify both the new path and the previous caller. Keep each parity change reviewable apart from formatting or cleanup. Record the synthetic fixture, execution mode, non-sensitive isolation summary and exclusions for each result. Check stale edits, retries and rollback where relevant.
+4. Report matrix coverage, differences, unresolved decisions, test evidence and recovery path. A successful test count cannot establish parity for untested operations. Identify any prerequisites for retiring the old interface. Never change which interface is live during this workflow.
 
 ## Laravel quality rules
 

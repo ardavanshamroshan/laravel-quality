@@ -13,6 +13,14 @@ Map one operation, such as publishing an article. Locate the public entry points
 | Independent services | Identify who owns each write and the existing integration contract. | Use an adapter at an actual network boundary. Preserve timeouts, retries and error mapping. A local transaction cannot roll back a remote effect. |
 | Well-factored code | Verify the requested path and stop if the design holds. | Require concrete evidence of drift, cost, defects or change pressure before expanding scope. |
 
+## Before removing a boundary
+
+Trace a real change through the callers and name the cost it imposed. Check what the existing layer quietly enforces, including middleware order, discovery, serialized job names, retry identity and response mapping. Compare leaving it alone with the smallest simplification. Preserve required behavior before removing the old path. A shared business rule can have several legitimate adapters.
+
+Read shared code in both directions. Find callers, then identify feature-specific branches, table names and result mappings inside the shared owner. Which feature change forces an unrelated shared edit? Keep intentional registration and common sequencing. Move a misplaced decision to the feature that owns it only when the change reduces coupling and preserves timing for every caller.
+
+If two modules depend on each other, distinguish a package dependency cycle from a recursive call. Move only the decision that points the wrong way to its existing owner. Verify both consumers and the dependency direction. Avoid a new shared package solely to conceal the cycle.
+
 ## Decide who owns each concern
 
 | Observed pressure | Candidate owner | Guard against |

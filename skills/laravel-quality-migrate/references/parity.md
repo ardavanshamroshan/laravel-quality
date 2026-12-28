@@ -2,6 +2,12 @@
 
 Use this when replacing an interface, introducing an API for an existing flow, or extracting behavior across a boundary. The migration sequence is conditional on the requested destination. A web-only cleanup does not imply a new API.
 
+## Choose the boundary
+
+Compare retaining the current path with the smallest design meeting the requested contract. Identify actual consumers, deployment units and obligations before choosing a transport. A versioned API for partners can coexist with a direct operation for a local UI. A browser adapter may still own session behavior or response translation. Explain the cost of the choice and what would justify a different one.
+
+Before bypassing a router, locate every required check and effect in middleware, bindings, requests, policies and listeners. Assign an owner to each in the destination. Preserve actor, scope, validation order, audit, revision checks and replay behavior. Gate removal on parity evidence. Check stored records and queued payloads from before the change.
+
 ## Map the capability, not just the URL
 
 Record operations independently. A list endpoint does not cover create, edit, publish, delete, reorder, upload, export or bulk action. Include implicit effects such as invalidation, audit history, search refresh and the public read model. Trace legacy behavior and identify choices that need a product decision.
@@ -24,6 +30,8 @@ Use states such as uninspected, missing, implemented but unverified, verified, i
 ## Multiple execution modes
 
 Where the system supports both in-process and HTTP calls, record evidence for each using equivalent fixtures. Distinguish mocked identity from a live identity provider, cached routes from uncached routes and local checks from deployed behavior. A passing internal request leaves the HTTP path unverified. Report exclusions even when a runner reports zero skips.
+
+If a write may be retried across cutover or rollback, trace a committed write whose response was lost. Compare the effective actor, workspace, operation, command identity, payload comparison and durable replay store across both paths. A different transport identity can defeat deduplication even when the request key is stable. Propose a cross-mode retry in each supported direction and a distinct legitimate command. Verify a single effect for the retry and independent processing of the new command. If the modes cannot share recovery state, resolve outstanding outcomes before switching writers.
 
 ## Concrete acceptance cases
 

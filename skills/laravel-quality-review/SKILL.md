@@ -16,14 +16,16 @@ Review source only. Report in chat. This skill never edits files, runs project c
 
 ## Review
 
-1. Identify what changed for a caller. Separate layout and comment edits from deletions, changed decisions and modified test expectations. Check whether the original requirement still has coverage. Follow the affected behavior through the real schema, consumers and asynchronous effects where applicable.
+1. Identify what changed for a caller. Separate layout and comment edits from deletions, changed decisions and modified test expectations. Compare changed assertions against the original requirement. When old records can change on save, separate what the code allows, whether such records exist and whether conversion was approved. Follow the affected behavior through the real schema, consumers and asynchronous effects where applicable.
 2. Use [workflow checks](references/workflows.md) for the touched boundaries and [proof](references/proof.md) for severity and verification. Confirm a real trigger before reporting a defect. Treat the Form Request rule as a team standard. Missing it alone is not a runtime failure.
-3. Lead with material findings, ordered by impact. Give file and line or symbol, trigger, consequence, evidence, smallest remedy and a regression check. Separate inherited debt and unverified risks from introduced issues. Include only relevant inherited issues.
-4. With no actionable issues, say so and name material gaps. Do not invent suggestions to fill a quota.
+3. Try to disprove each candidate with a caller, default, constraint or recovery path. When shared code changes, trace both its callers and the domain rules it reaches back into through names, mappings or branches. Identify an edit that would spread across owners. Keep valid wiring and common guarantees.
+4. Before proposing faster reads, trace the output to the authoritative write and business rule. Use a fixture where candidate sources disagree. If scope, status or effective time is uncertain, state what settles it before choosing an optimization.
+5. Lead with findings by impact and likelihood. Give location, trigger, consequence and smallest remedy. State origin (introduced, inherited or unknown) separately from evidence (source-confirmed, reproduced from supplied results or hypothesis). Keep open questions and relevant inherited issues separate from regressions.
+6. Give each material finding one proposed regression case with initial data, action and exact observable outcome. For retries specify the interruption point, replay identity, final stored state and downstream effect counts after recovery and another replay. For shared decisions, change one caller’s rule and check another caller’s result stays unchanged. If no action is justified, say so and name material gaps.
 
 ## Laravel decisions
 
 - Trace the actor, validated fields, policy, relationship scope, persistence, downstream effects and response. Check whether a caller depends on the old status, validation errors or ordering. Separate team conventions from runtime regressions.
-- Follow relations through accessors, resources and Blade loops. Check eager loads and model defaults before predicting per-row reads. State the assumptions behind counts and distinguish predictions from measurements.
+- Follow relations through accessors, resources and Blade loops. Check eager loads and model defaults before predicting per-row reads. Propose comparing query frequency and exact rendered values together at two collection sizes. State assumptions and distinguish predictions from measurements.
 - For a suspected deletion, check indirect callers and registration in the available source. For concurrent writes, describe an ordering that violates a named invariant. Avoid proposing extra layers when a local correction suffices.
-- Report material gaps, including checks that need runtime evidence. Keep the report limited to the requested change.
+- Keep the report limited to the requested change.

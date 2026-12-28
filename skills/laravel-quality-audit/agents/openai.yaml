@@ -1,4 +1,4 @@
 interface:
   display_name: "Laravel Quality Audit"
-  short_description: "Map recurring issues across Laravel workflows"
-  default_prompt: "Use $laravel-quality-audit to audit this Laravel application and prioritize recurring problems without editing it."
+  short_description: "Assess Laravel architecture, recurring defects and coverage"
+  default_prompt: "Use $laravel-quality-audit to challenge this Laravel design, explain what to keep or simplify, and report findings and coverage without edits."

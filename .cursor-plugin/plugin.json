@@ -1,8 +1,8 @@
 {
   "name": "laravel-quality",
   "displayName": "Laravel Quality",
-  "version": "4.1.1",
-  "description": "Review Laravel changes from source and test Eloquent query growth with a reproducible SQLite example.",
+  "version": "4.2.0",
+  "description": "Audit Laravel architecture, review changes across files and design regression tests for data integrity and recovery.",
   "author": {
     "name": "Ardavan Shamroshan",
     "url": "https://github.com/ardavanshamroshan"

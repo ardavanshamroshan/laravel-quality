@@ -11,7 +11,7 @@
 
 # Laravel Quality
 
-[Handbook](https://ardavanshamroshan.github.io/ai-skills/skills/laravel-quality) · [Release v4.1.1](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.1.1) · [30-second walkthrough](https://github.com/ardavanshamroshan/laravel-quality/releases/download/v4.1.1/laravel-quality.mp4) · [Evaluation](docs/evaluation.md)
+[Handbook](https://ardavanshamroshan.github.io/ai-skills/skills/laravel-quality) · [Release v4.2.0](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.2.0) · [30-second walkthrough](https://github.com/ardavanshamroshan/laravel-quality/releases/download/v4.2.0/laravel-quality.mp4) · [Evaluation](docs/evaluation.md) · [12 review cases](docs/evaluation.md#architecture-and-regression-trials) · [Cross-file benchmark](docs/evaluation.md#cross-file-release-review)
 
 **One order hides the extra query.** With 20 orders and 20 customers, the [SQLite exercise](examples/orders/) goes from 21 reads to two while preserving the ordered rows.
 
@@ -93,14 +93,16 @@ For a personal installation, use `~/.agents/skills/` for Codex or `~/.cursor/ski
 
 ## Skills
 
-**New in v4** · [Readable](skills/laravel-quality-readable/SKILL.md) keeps presentation changes separate from behavior. [Test](skills/laravel-quality-test/SKILL.md) plans coverage or verifies an isolated run. For comment removal, use [Cleanup](skills/laravel-quality-cleanup/references/comments.md).
+**New in v4.2** · [Audit](skills/laravel-quality-audit/SKILL.md) traces shared code back to the features it knows about. [Review](skills/laravel-quality-review/SKILL.md) checks which data governs a result and spells out what should happen after a failed write and retry.
+
+[Readable](skills/laravel-quality-readable/SKILL.md) keeps presentation changes separate from behavior. [Test](skills/laravel-quality-test/SKILL.md) plans coverage or verifies an isolated run. For comment removal, use [Cleanup](skills/laravel-quality-cleanup/references/comments.md).
 
 Each skill runs independently. Pair the `$laravel-quality-` prefix with a name below, as in `$laravel-quality-cleanup`.
 
 | Skill | When to use it |
 | :--- | :--- |
 | [`review`](skills/laravel-quality-review/SKILL.md) | Check a diff or workflow for regressions. Read-only. |
-| [`audit`](skills/laravel-quality-audit/SKILL.md) | Find recurring problems across a module or app. Read-only. |
+| [`audit`](skills/laravel-quality-audit/SKILL.md) | Challenge architecture decisions, trace recurring defects and identify coverage gaps. Read-only. |
 | [`cleanup`](skills/laravel-quality-cleanup/SKILL.md) | Remove redundant comments, verified dead code and needless complexity. |
 | [`readable`](skills/laravel-quality-readable/SKILL.md) | Clarify layout, local names, Blade and test code. |
 | [`test`](skills/laravel-quality-test/SKILL.md) | Plan coverage, write regression cases or run isolated checks. |
@@ -157,7 +159,7 @@ Have a Laravel example where a skill recommends an unnecessary abstraction or mi
 
 ## Installation and compatibility
 
-Use the Skills CLI for a single skill or the [release ZIP](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.1.1) for a complete package. The ZIP contains `skills/` and a Cursor plugin manifest. For a manual project install, copy the desired skill directory, including its supporting files, into `.agents/skills/` for Codex or `.cursor/skills/` for Cursor. Keep a single copy per agent.
+Use the Skills CLI for a single skill or the [release ZIP](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.2.0) for a complete package. The ZIP contains `skills/` and a Cursor plugin manifest. For a manual project install, copy the desired skill directory, including its supporting files, into `.agents/skills/` for Codex or `.cursor/skills/` for Cursor. Keep a single copy per agent.
 
 | Target | Scope |
 | --- | --- |

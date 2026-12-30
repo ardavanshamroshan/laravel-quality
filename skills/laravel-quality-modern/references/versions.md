@@ -6,6 +6,17 @@ Read the correct app's `composer.json` including PHP constraints, framework cons
 
 The optional `scripts/profile.py` uses Python 3.8+ and the standard library. Pass the directory containing composer.json. It prints only selected package/version and file-presence clues. Null means metadata unavailable, an empty map means no tracked entries in that source. Its mismatch list covers packages present in both sources. Production installs may omit dev tools. Custom vendor layouts or Composer environment overrides may require manual inspection. Never infer active architecture, PHP runtime or deployment from the output.
 
+## Package evidence
+
+Identify the package that implements the operation, including transitive dependencies. The helper covers a shortlist including Boost. Check unlisted packages directly in local metadata. A package being available does not establish that its provider, skill or assets are active.
+
+For `livewire/livewire`, read the helper’s `livewire` result or apply these same checks by inspection when execution is outside scope.
+
+- `installed` describes local Composer metadata. `lock` alone describes the intended build. Compare both with the declared range and note any inconsistency. The helper does not solve constraints.
+- `mismatch` means the two available inventories disagree on version or presence. Report both and resolve which build is being reviewed before prescribing changes. A dev-only omission may be intentional.
+- `constraint`, `absent` and `unknown` supply no selected release. A branch or prerelease has null major and minor here. Verify the exact implementation if relevant. Never guess from folder names, directives, PHP or Laravel.
+- For browser behavior trace the JS entry point, bundled or published Livewire assets and deployed build separately. A Composer version alone cannot confirm the browser’s code.
+
 ## Verify a specific recommendation
 
 For maintenance work, record the date and distinguish active bug fixes, security-only coverage and end of support using the official policy. Prefer the project’s dated maintenance records and supplied vendor policy for the selected versions. Treat missing evidence as unknown. A newer release or a blog's version label alone establishes no upgrade deadline.

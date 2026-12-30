@@ -1,10 +1,12 @@
 ---
 name: laravel-quality-review
-description: Review a Laravel diff, pull request or specific workflow for concrete regressions, correctness and required team standards. Source only.
+description: Review a Laravel diff, pull request or specific workflow including Livewire components for concrete regressions, correctness and required team standards. Source only.
 license: MIT
 ---
 
 # Review a Laravel change
+
+Apply the [Livewire checks](references/livewire-4.md) whenever the workflow reaches a Livewire component, Blade binding, JS integration or shared operation with a Livewire caller. Include modular and view-based components. Compare `livewire/livewire` lock and installed evidence where available. Reserve v4 behavior for a verified 4.x build or explicit target. Skip unrelated work. When a review touches input ownership, compare validation across the component’s actions and distinguish structural tradeoffs from regressions in the diff. Compare the affected interaction before and after the change. Keep checks source-only and propose browser cases for client behavior.
 
 Review source only. Report in chat. This skill never edits files, runs project code, installs dependencies, invokes tests, starts services or contacts external systems. If execution is requested, separate that task from the review. Suggest a test plan and leave execution to a separately authorized testing workflow.
 

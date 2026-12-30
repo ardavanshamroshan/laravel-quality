@@ -6,6 +6,8 @@ license: MIT
 
 # Make Laravel code easier to read
 
+For affected Livewire components or consumers, check `livewire/livewire` in available Composer lock and installed metadata before version-specific advice. Preserve public property and action names, hook signatures, bindings, modifier order, event payloads, error paths, stable keys and significant Blade whitespace. Keep behavior changes out of a presentation pass.
+
 1. Identify exactly where a reader loses the flow. For advice, show a small before-and-after example in chat. For edits, match sibling code and the configured formatter. Leave already clear code alone.
 2. Use the [readability checks](references/readability.md) for arrays, chains, branches, templates and tests. Consult [naming guidance](references/naming.md) before renaming anything. See [examples](references/examples.md) for deciding when to stop.
 3. Preserve operation order, number of evaluations, exceptions, keys, whitespace that reaches users and external names. Keep structural extraction, shared calculations, validation movement and behavior changes out of the patch. List a separate follow-up only for a concrete problem.

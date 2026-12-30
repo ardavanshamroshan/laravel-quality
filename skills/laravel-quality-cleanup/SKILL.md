@@ -6,6 +6,8 @@ license: MIT
 
 # Remove unnecessary code and comments
 
+For affected Livewire components or consumers, check `livewire/livewire` in available Composer lock and installed metadata before version-specific advice. Before classifying code as unused, trace component aliases, modular or view-based discovery, package namespaces, hooks, attributes, Blade bindings, events and JS callers. Preserve snapshot names and DOM keys. A missing PHP caller alone proves nothing.
+
 1. Identify the requested kind of cleanup and its file boundaries. For advice, report only. For edits, record baseline behavior and known consumers before removal.
 2. For comment work, use the [comment decisions](references/comments.md). Distinguish prose from functional metadata. Protect localized content, including strings inside templates. Report uncertain cases.
 3. For structural cleanup, unused code, or a full project pass, follow the [inventory and deletion checks](references/dead-code.md). Inventory the actual source tree before edits and rescan after them. Use the bundled [read-only inventory](scripts/inventory.py) when available. Package removal requires explicit scope.

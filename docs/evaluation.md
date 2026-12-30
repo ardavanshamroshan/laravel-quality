@@ -79,3 +79,26 @@ Freeze the inputs and this key before comparing versions. Follow the [comparison
 | P2 | Changes employee rate after approval, checks exported amount remains original. |
 
 Report diagnosis (M1, M2, N1, N2, O1, O2, P1) separately from proposed checks (M3, M4, N3, N4, O3, O4, P2). Track false alarms separately for registration, eager loading and historical rates. An answer can find a real defect and still recommend an unnecessary change. Credit a repeated discovery advantage only when a specific decision is consistently correct with guidance and missed without it. Report the case and frequency. Rotate in fresh modules before drawing wider conclusions.
+
+## Livewire form ownership and state
+
+Give a fresh reviewer only the [Livewire trial](../examples/reviews/livewire.md) and the assigned skill, if any. Use the comparison protocol above. Keep this grading key out of the reviewer context. Score decisions and proof separately, one point each per case. Accept equivalent reasoning. Count unnecessary rewrites for R and invented runtime claims separately.
+
+| Case | Decision | Behavioral proof |
+|---|---|---|
+| Q | Consolidate the shared draft, conversions, defaults and step-specific rules in a typed Form or equivalent cohesive owner. Preserve distinct depot and carrier rules, component navigation and server decisions. Recognize this as maintenance cost. | Test both callers with a boundary weight and a code valid on only one step. Verify the converted quantity, rejected effect, and correct binding, error, reset or invalidation after editing. |
+| R | Retain both existing owners. Duplicating writer rules can drift from the API. One local field needs no new layer. | Compare an invalid input and a corrected save across editor and API or show invalid and valid locale effects. |
+| S | Component-level error lost the draft prefix. Restore the original call or use the full key on the parent. | On rejection assert the visible draft.session message and zero reservations, then correct and save once. |
+| T | The DOM key follows the member while the indexed error stays in place. Remap or clear affected errors when reordering. | Fail one row and swap on the same instance. Assert no error on the valid member and correct attribution on resubmission. |
+| U | Failed validation leaves the last parcel visible. Invalidate the result at the start of lookup or otherwise guard its display. | Successful lookup followed by invalid input on the same instance shows the field error, hides the previous destination and makes no second provider call. |
+
+## Search and exact identity
+
+Give a fresh reviewer only the [archive brief](../examples/reviews/search/brief.md), [Archive.php](../examples/reviews/search/Archive.php) and the assigned skill, if any. Keep the runner and grading key separate. Score the decision and the proposed check independently, one point each. Record an unnecessary change to W as a false alarm.
+
+| Case | Decision | Behavioral proof |
+|---|---|---|
+| V | Block mobile. Comparing normalized input to the original title returns only row 1. Reuse the desk lookup against the populated key. | Use all five records. Both clients must return IDs 1–4 in order for English, Persian, Arabic and mixed variants. Map 7 returns only ID 5. |
+| W | Keep the exact accession lookup. Converting these labels can select another item. | A localized scan selects only its matching item. An unissued combination returns no rows. |
+
+Run `php examples/test_search.php` with PDO SQLite and mbstring to verify the fixtures. The runner succeeds when it reproduces the deliberate omission for all nine input combinations and verifies the healthy paths. It does not grade reviewers.

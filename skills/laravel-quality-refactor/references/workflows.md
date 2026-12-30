@@ -20,6 +20,9 @@ Separate layout, removal, structural changes and intentional behavior. A combine
 | Blade templates, Livewire actions or repeated components | Trace mount, hydration, validation, authorization, action, events and render. Keep essential writes out of render and repeated lifecycle callbacks. Move repeated SQL and decisions out of templates. Preserve CSRF, escaping, focus and form behavior. | Use component and HTTP tests for input, rerender, submit twice, error display and navigation. |
 | Inertia, Vue, React, Alpine or SPA | Trace props, payload types, generated route references, translations and client-side state. Maintain loading, empty, failure and retry behavior. Keep server-side decisions authoritative. | Exercise the actual form or component with returned errors. Run the affected build/type checks. Check keyboard interaction and layout where UI changed. |
 | Search, filters, UI controls or documentation promise a capability | Verify real request handling, scope, stable ordering, pagination links and downstream effect. | Follow one user action end to end. Label placeholders or stale documentation separately from regressions. |
+| Search or equality across representations | Establish which values the field treats as equivalent. Trace both operands from request and storage through comparison to display. Check relevant digit scripts, Unicode, case, spacing, phone formatting and database collation. A formatted label does not prove a normalized stored value. Share a conversion only where equivalence rules agree. Preserve display values and exact identity lookups. Report behavior changes separately. | Cross stored and submitted variants, including a mixed value, against a distinct near match. Assert exact result IDs and totals before and after pagination. Keep opaque identifiers distinct where required. |
+
+For Livewire workflows apply the relevant [component and browser checks](livewire-4.md).
 
 ## Persistence and consistency
 

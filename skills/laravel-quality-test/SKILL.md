@@ -1,10 +1,12 @@
 ---
 name: laravel-quality-test
-description: Plan Laravel test coverage, write regression tests or verify a change with isolated Pest, PHPUnit, database, queue and UI checks. Use for a testing deliverable or evidence report. Ordinary feature edits can use their own focused checks.
+description: Plan Laravel test coverage, write regression tests or verify a change with isolated Pest, PHPUnit, database, queue, Livewire and browser checks. Use for a testing deliverable or evidence report. Ordinary feature edits can use their own focused checks.
 license: MIT
 ---
 
 # Test Laravel behavior
+
+Apply the [Livewire checks](references/livewire-4.md) whenever the workflow reaches a Livewire component, Blade binding, JS integration or shared operation with a Livewire caller. Include modular and view-based components. Compare `livewire/livewire` lock and installed evidence where available. Reserve v4 behavior for a verified 4.x build or explicit target. Skip unrelated work. Split server assertions from browser evidence. Preserve the runner and isolation rules.
 
 Use only trusted, non-sensitive test source and a verified isolated runner. Never read private settings, credentials or generated configuration to infer isolation. Require evidence from the test harness that resources are disposable and outbound effects are blocked. If that evidence is missing, stay in planning mode for the affected cases.
 

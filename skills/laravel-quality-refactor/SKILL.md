@@ -1,12 +1,14 @@
 ---
 name: laravel-quality-refactor
-description: Restructure an existing Laravel workflow while preserving behavior. Use for thin controllers, Form Requests, shared decisions, repeated queries and misplaced responsibilities.
+description: Restructure an existing Laravel or Livewire workflow while preserving behavior. Use for thin controllers, Form Requests, shared decisions, repeated queries and misplaced responsibilities.
 license: MIT
 ---
 
 # Refactor a Laravel workflow
 
-Change structure while preserving required behavior. A request for a plan remains read-only. Use [design decisions](references/design.md) for responsibility, dependency and namespace choices. Consult the relevant [workflow checks](references/workflows.md) when touching queries, integrations, jobs, caching or schema.
+Apply the [Livewire checks](references/livewire-4.md) whenever the workflow reaches a Livewire component, Blade binding, JS integration or shared operation with a Livewire caller. Include modular and view-based components. Compare `livewire/livewire` lock and installed evidence where available. Reserve v4 behavior for a verified 4.x build or explicit target. Skip unrelated work. Before moving fields, assess form ownership across actions and compare the smallest extraction with keeping the current validator. Preserve the component lifecycle, binding timing, state ownership and delegated validation before moving code.
+
+Change structure while preserving required behavior. A request for a plan remains read-only. Use [design decisions](references/design.md) for responsibility, dependency and namespace choices. Consult the relevant [workflow checks](references/workflows.md) when touching Livewire forms, queries, integrations, jobs, caching or schema.
 
 1. Trace one workflow and characterize its public outputs, database state and effects. Identify the actual reason to change. If behavior is already broken, isolate the defect and expected result before restructuring. Keep out-of-scope fixes separate.
 2. For controller validation, reuse or extract a Form Request. Laravel resolves it before the method body. Compare prerequisite checks, permission timing, normalization, nested fields, validation bags, web redirects and JSON errors. Test invalid, denied and successful requests. Preserve custom precedence or explain a conflict before changing behavior.

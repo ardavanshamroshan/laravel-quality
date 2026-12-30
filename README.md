@@ -11,9 +11,11 @@
 
 # Laravel Quality
 
-[Handbook](https://ardavanshamroshan.github.io/ai-skills/skills/laravel-quality) · [Release v4.3.0](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.3.0) · [30-second walkthrough](https://github.com/ardavanshamroshan/laravel-quality/releases/download/v4.3.0/laravel-quality.mp4) · [Evaluation](docs/evaluation.md) · [12 review cases](docs/evaluation.md#architecture-and-regression-trials) · [Cross-file benchmark](docs/evaluation.md#cross-file-release-review)
+[Handbook](https://ardavanshamroshan.github.io/ai-skills/skills/laravel-quality) · [Release v4.4.0](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.4.0) · [30-second walkthrough](https://github.com/ardavanshamroshan/laravel-quality/releases/download/v4.4.0/laravel-quality.mp4) · [Evaluation](docs/evaluation.md) · [12 review cases](docs/evaluation.md#architecture-and-regression-trials) · [Cross-file benchmark](docs/evaluation.md#cross-file-release-review)
 
 **One order hides the extra query.** With 20 orders and 20 customers, the [SQLite exercise](examples/orders/) goes from 21 reads to two while preserving the ordered rows.
+
+**Can a user find what they see?** The [search trial](examples/reviews/search/brief.md) checks equivalent inputs and exact identifiers. The [Livewire trial](examples/reviews/livewire.md) covers form ownership, validation errors and state across requests. The skills check available package versions before applying Livewire 4 guidance.
 
 I built these ten skills so I could investigate a module before changing it. Use `audit` to locate duplicated business rules and `review` to check a diff. Both are read-only. Choose `cleanup` for local simplification, `refactor` to move responsibilities, `readable` for clarity and `test` for regression coverage.
 
@@ -161,7 +163,7 @@ Have a Laravel example where a skill recommends an unnecessary abstraction or mi
 
 ## Installation and compatibility
 
-Use the Skills CLI for a single skill or the [release ZIP](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.3.0) for a complete package. The ZIP contains `skills/` and a Cursor plugin manifest. For a manual project install, copy the desired skill directory, including its supporting files, into `.agents/skills/` for Codex or `.cursor/skills/` for Cursor. Keep a single copy per agent.
+Use the Skills CLI for a single skill or the [release ZIP](https://github.com/ardavanshamroshan/laravel-quality/releases/tag/v4.4.0) for a complete package. The ZIP contains `skills/` and a Cursor plugin manifest. For a manual project install, copy the desired skill directory, including its supporting files, into `.agents/skills/` for Codex or `.cursor/skills/` for Cursor. Keep a single copy per agent.
 
 | Target | Scope |
 | --- | --- |

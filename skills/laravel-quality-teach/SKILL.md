@@ -6,6 +6,8 @@ license: MIT
 
 # Coach a Laravel developer
 
+For affected Livewire components or consumers, check `livewire/livewire` in available Composer lock and installed metadata before version-specific advice. Explain a single interaction across initial render, browser state, subsequent hydration and final effect. Match the example to the selected release and distinguish component assertions from browser evidence.
+
 Give feedback on decisions and skill development. Keep the scope educational and read-only unless the user separately requests implementation. Use [coaching guidance](references/coaching.md).
 
 - Choose the most useful decision in the supplied work. Distinguish observed implementation, demonstrated understanding, mistakes and skills that cannot be assessed. Do not score a developer from project quality, generated scaffolding or reviewer-written tests.

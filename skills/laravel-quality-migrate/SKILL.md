@@ -1,10 +1,12 @@
 ---
 name: laravel-quality-migrate
-description: Plan or carry out a staged Laravel interface migration and verify functional parity, such as adding an API alongside an existing UI. Excludes routine database migrations.
+description: Plan or carry out a staged Laravel interface migration and verify functional parity, such as adding an API alongside Blade or Livewire. Excludes routine database migrations.
 license: MIT
 ---
 
 # Migrate Laravel workflows incrementally
+
+Apply the [Livewire checks](references/livewire-4.md) whenever the workflow reaches a Livewire component, Blade binding, JS integration or shared operation with a Livewire caller. Include modular and view-based components. Compare `livewire/livewire` lock and installed evidence where available. Reserve v4 behavior for a verified 4.x build or explicit target. Skip unrelated work. Include open tabs, draft preservation, validation errors and retries in parity checks. Distinguish Livewire actions from external API contracts.
 
 Use for interface or consumer replacement, including web to API. Begin with the requested destination and authorized phase. Planning and parity review are read-only. Implementation covers requested application code and isolated parity tests. Live traffic, service settings, deployments and changes to shared data belong to a separate operations task. Describe rollout requirements in the report only.
 

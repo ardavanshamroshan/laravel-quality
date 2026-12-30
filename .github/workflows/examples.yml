@@ -25,6 +25,11 @@ jobs:
           extensions: pdo_sqlite, mbstring
           tools: composer:v2
           coverage: none
+      - name: Check package detection, standalone guides and search fixtures
+        if: matrix.eloquent == '13'
+        run: |
+          python3 -B -m unittest discover -s examples -p 'test_*.py'
+          php examples/test_search.php
       - name: Install Eloquent
         working-directory: examples/orders
         run: composer update --with "illuminate/database:^${{ matrix.eloquent }}.0" --no-interaction --no-plugins --no-scripts --no-progress
